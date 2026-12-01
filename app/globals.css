@@ -1,62 +1,128 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
-  --background: #fafafa;
-  --foreground: #0f0f0f;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --card: #ffffff;
-  --accent: #0f0f0f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f0f0f;
-    --foreground: #fafafa;
-    --muted: #9ca3af;
-    --border: #27272a;
-    --card: #18181b;
-    --accent: #fafafa;
-  }
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #0f1412;
+  --ink-2: #3a423e;
+  --muted: #6b736f;
+  --faint: #868d89;
+  --rule: #e3e1da;
+  --rule-2: #d3d0c6;
+  --accent: #0a6b57;
+  --accent-ink: #064a3c;
+  --accent-soft: #e2efe9;
+  --night: #0d1210;
+  --night-2: #151c19;
+  --night-rule: #26302b;
+  --night-text: #dbe3df;
+  --night-muted: #8b9792;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-card: var(--card);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-rule: var(--night-rule);
+  --color-night-text: var(--night-text);
+  --color-night-muted: var(--night-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+}
+
+/* Clip (not hide) horizontal overflow on BOTH roots — iOS Safari ignores body-only. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--accent);
+  color: #fff;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+/* iOS zooms into any input under 16px — never go below it. */
+input,
+textarea,
+select {
+  font-size: 16px;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 9999px;
+
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* CSS-only entrance so hero copy never depends on JS to be visible */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes caret-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+.caret { animation: caret-blink 1s steps(1) infinite; }

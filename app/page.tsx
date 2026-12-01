@@ -1,21 +1,32 @@
-import { Navbar } from "@/components/Navbar";
-import { About } from "@/components/sections/About";
-import { Journey } from "@/components/sections/Journey";
-import { Projects } from "@/components/sections/Projects";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/Footer";
+import { SiteProvider } from "@/components/SiteContext";
+import { TopBar } from "@/components/TopBar";
+import { Hero } from "@/components/Hero";
+import { Path } from "@/components/Path";
+import { Work } from "@/components/Work";
+import { Sdlc } from "@/components/Sdlc";
+import { Contact } from "@/components/Contact";
+import { CommandPalette } from "@/components/CommandPalette";
+import { SourceView } from "@/components/SourceView";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
+    <SiteProvider>
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-16 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
+      >
+        Skip to case studies
+      </a>
+      <TopBar />
       <main>
-        <About />
-        <Journey />
-        <Projects />
+        <Hero />
+        <Path />
+        <Work />
+        <Sdlc />
         <Contact />
       </main>
-      <Footer />
-    </>
+      <CommandPalette />
+      <SourceView />
+    </SiteProvider>
   );
 }
