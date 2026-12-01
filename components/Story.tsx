@@ -19,8 +19,8 @@ export function Story() {
             It started with my grandfather.
           </h2>
           <p className="mt-5 max-w-md text-[16px] leading-relaxed text-white/75">
-            I took the long way from pre-med to product. Every stop taught me how systems work, and
-            health tech is where that matters most to me.
+            I took the long way from pre-med to product. Engineering, consulting, and fintech taught me
+            how to fix systems. Health tech is where I want to use that.
           </p>
         </Reveal>
 
