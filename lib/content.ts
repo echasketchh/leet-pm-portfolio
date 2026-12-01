@@ -217,32 +217,64 @@ export const DIDNT_BUILD = [
 
 // Claude Code skills, mapped to the delivery lifecycle. Described generically:
 // the repo is private and client-specific.
+/** Example runs of the skills. Steps describe what each skill really does; client names, ticket keys,
+ *  and repo details are left out on purpose. */
 export const SDLC = [
   {
     stage: "Discover",
-    skill: "Support investigation",
-    what: "Turns a clinic-reported issue into verified findings: the code path, recent releases, and existing tickets.",
+    command: "/support-investigation <clinic ticket>",
+    steps: [
+      "Read the report: screen, user role, when it started",
+      "Searched Jira for an existing ticket",
+      "Traced the code path from the screen to the line",
+      "Matched the first bad release to the first report",
+    ],
+    result: "Findings note, verified facts marked apart from inference",
   },
   {
     stage: "Define",
-    skill: "PRD writer",
-    what: "Writes the spec in one structure: current state, requirements, launch plan.",
+    command: "/prd-writing <roadmap item>",
+    steps: [
+      "Read the current Project Hub templates",
+      "Proposed tabs: Hub, Current State, Requirements, Launch Plan",
+      "Kept open issues and links in one place each",
+      "Flagged every unverified fact",
+    ],
+    result: "One spec page, ready for review",
   },
   {
     stage: "Build",
-    skill: "Local run",
-    what: "Runs a branch locally and captures real screenshots for design and QA review.",
+    command: "/local-run <branch>",
+    steps: [
+      "Created a worktree, main checkout untouched",
+      "Started the app against the dev database",
+      "Turned on the feature flag, signed in as a demo user",
+      "Captured screenshots at 2x",
+    ],
+    result: "Real screens for design and QA review",
   },
   {
     stage: "Release",
-    skill: "Release notes",
-    what: "Turns git history, Jira fix versions, and process docs into clinic-facing highlights.",
+    command: "/release-notes <release date>",
+    steps: [
+      "Pulled the Jira fix version",
+      "Read git history since the last production tag",
+      "Kept only changes clinics will notice",
+      "Grouped into enhancements, bug fixes, deprecations",
+    ],
+    result: "Clinic-facing release highlights",
     stat: "3–5 hrs → 5 min, weekly",
   },
   {
     stage: "Maintain",
-    skill: "Deprecation scoping",
-    what: "Finds every dependency and usage before a feature is removed, then proposes the tickets.",
+    command: "/removal-scoping <feature>",
+    steps: [
+      "Traced every read and write of the feature",
+      "Checked outside consumers: APIs, data warehouse, other services",
+      "Wrote the usage queries for traffic and data",
+      "Proposed the ticket split, created nothing yet",
+    ],
+    result: "Removal plan with evidence for each claim",
   },
 ];
 

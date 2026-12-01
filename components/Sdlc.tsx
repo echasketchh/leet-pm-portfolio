@@ -1,13 +1,43 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { Check, RotateCcw } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SDLC } from "@/lib/content";
 
+type Stage = (typeof SDLC)[number];
+
 export function Sdlc() {
   const [active, setActive] = useState(3); // open on Release: the headline result
+  const [chars, setChars] = useState(0);
+  const [shown, setShown] = useState(0); // steps finished; > steps.length means the result line is out
+  const termRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(termRef, { once: true, margin: "0px 0px -20% 0px" });
   const s = SDLC[active];
+
+  const restart = (i: number) => {
+    setActive(i);
+    setChars(0);
+    setShown(0);
+  };
+
+  // Replay: type the command, then finish one step at a time, then print the result.
+  useEffect(() => {
+    if (!inView) return;
+    let t: ReturnType<typeof setTimeout>;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      t = setTimeout(() => {
+        setChars(s.command.length);
+        setShown(s.steps.length + 1);
+      }, 0);
+    } else if (chars < s.command.length) {
+      t = setTimeout(() => setChars(chars + 1), chars === 0 ? 250 : 26);
+    } else if (shown <= s.steps.length) {
+      t = setTimeout(() => setShown(shown + 1), shown === 0 ? 450 : 520);
+    }
+    return () => clearTimeout(t);
+  }, [inView, chars, shown, s]);
 
   return (
     <section id="ai" className="border-t border-rule bg-surface">
@@ -44,7 +74,7 @@ export function Sdlc() {
                     role="tab"
                     aria-selected={on}
                     aria-controls="sdlc-panel"
-                    onClick={() => setActive(i)}
+                    onClick={() => restart(i)}
                     className={`group absolute top-0 flex flex-col gap-2 ${first ? "items-start" : last ? "items-end" : "items-center"}`}
                     style={{
                       left: `calc(15.5px + (100% - 31px) * ${i / (SDLC.length - 1)})`,
@@ -70,31 +100,79 @@ export function Sdlc() {
               })}
             </div>
 
-            {/* detail */}
-            <div id="sdlc-panel" role="tabpanel" className="mt-8 min-h-[168px] rounded-2xl border border-rule bg-bg p-6 sm:p-8">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={s.skill}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.18 }}
-                  className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+            {/* terminal */}
+            <div
+              ref={termRef}
+              id="sdlc-panel"
+              role="tabpanel"
+              aria-label={`${s.stage}: example run`}
+              className="mt-8 overflow-hidden rounded-2xl border border-night-rule bg-night text-night-text shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)]"
+            >
+              <div className="flex items-center gap-2 border-b border-night-rule px-4 py-2.5">
+                <span aria-hidden="true" className="flex gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                </span>
+                <span className="ml-2 font-mono text-[12px] text-night-muted">claude</span>
+                <button
+                  onClick={() => restart(active)}
+                  className="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-night-muted transition hover:bg-white/5 hover:text-white"
                 >
-                  <div>
-                    <p className="text-[13px] text-muted">{s.stage}</p>
-                    <p className="mt-1 text-[1.5rem] font-semibold tracking-[-0.01em]">{s.skill}</p>
-                    <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink-2">{s.what}</p>
-                  </div>
-                  {s.stat && (
-                    <p className="text-[1.6rem] font-semibold leading-tight text-accent tnum sm:text-right">{s.stat}</p>
-                  )}
-                </motion.div>
-              </AnimatePresence>
+                  <RotateCcw size={13} aria-hidden="true" />
+                  Replay
+                </button>
+              </div>
+
+              <div className="grid px-4 py-5 font-mono text-[12.5px] leading-[1.7] sm:px-6 sm:text-[13.5px]">
+                {/* reserves the finished height so the panel doesn't grow while it plays */}
+                <div aria-hidden="true" className="invisible col-start-1 row-start-1">
+                  <Run s={s} chars={s.command.length} shown={s.steps.length + 1} />
+                </div>
+                <div className="col-start-1 row-start-1">
+                  <Run s={s} chars={chars} shown={shown} />
+                </div>
+              </div>
             </div>
+            <p className="mt-3 text-[12px] text-muted">Example run. Client names and ticket details removed.</p>
           </div>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function Run({ s, chars, shown }: { s: Stage; chars: number; shown: number }) {
+  const typed = chars >= s.command.length;
+  return (
+    <>
+      <p className="break-words">
+        <span className="text-[#7fd3b8]">›</span> <span className="text-white">{s.command.slice(0, chars)}</span>
+        {!typed && <span className="caret ml-px inline-block h-[1em] w-[7px] translate-y-[0.15em] bg-[#7fd3b8]" />}
+      </p>
+      {typed && (
+        <ul className="mt-3 space-y-1">
+          {s.steps.map((step, i) =>
+            i < shown ? (
+              <li key={step} className="flex gap-2.5">
+                <Check size={14} className="mt-[0.3em] shrink-0 text-[#7fd3b8]" aria-hidden="true" />
+                <span>{step}</span>
+              </li>
+            ) : i === shown ? (
+              <li key={step} className="flex gap-2.5 text-night-muted">
+                <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-night-muted" style={{ marginInline: 4 }} />
+                <span>{step}</span>
+              </li>
+            ) : null,
+          )}
+        </ul>
+      )}
+      {shown > s.steps.length && (
+        <div className="mt-4 border-t border-night-rule pt-3">
+          <p className="text-white">→ {s.result}</p>
+          {s.stat && <p className="mt-1 text-[1.15em] font-semibold text-[#7fd3b8]">{s.stat}</p>}
+        </div>
+      )}
+    </>
   );
 }

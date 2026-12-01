@@ -24,7 +24,7 @@ export function Contact() {
             Let&apos;s talk.
           </h2>
           <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-night-text/75">
-            Open to senior product roles in health tech. 30 minutes is enough to see if there&apos;s a fit.
+            Always glad to talk with people building in healthcare. Book a time or reach out below.
           </p>
         </Reveal>
 
@@ -42,17 +42,20 @@ export function Contact() {
               </span>
               <ArrowUpRight size={18} className="shrink-0 text-muted" />
             </a>
-            <button
-              onClick={copy}
-              className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-night-rule px-5 py-4 text-left transition hover:border-white/40"
-              aria-label={`Copy email address ${PROFILE.email}`}
-            >
-              <span className="min-w-0">
-                <span className="block text-[12px] text-night-muted">{copied ? "Copied" : "Email"}</span>
+            <div className="flex min-w-0 items-stretch rounded-xl border border-night-rule transition hover:border-white/40">
+              <a href={`mailto:${PROFILE.email}`} className="min-w-0 flex-1 py-4 pl-5 pr-2">
+                <span className="block text-[12px] text-night-muted">Email</span>
                 <span className="block truncate text-[15px]">{PROFILE.email}</span>
-              </span>
-              {copied ? <Check size={17} className="shrink-0 text-[#7fd3b8]" /> : <Copy size={17} className="shrink-0 text-night-muted" />}
-            </button>
+              </a>
+              <button
+                onClick={copy}
+                className="flex shrink-0 items-center px-4 text-night-muted transition hover:text-white"
+                aria-label={copied ? "Email address copied" : "Copy email address"}
+                title={copied ? "Copied" : "Copy"}
+              >
+                {copied ? <Check size={17} className="text-[#7fd3b8]" /> : <Copy size={17} />}
+              </button>
+            </div>
             <a
               href={PROFILE.linkedin}
               target="_blank"
