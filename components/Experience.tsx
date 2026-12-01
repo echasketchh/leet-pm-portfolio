@@ -4,7 +4,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useSite } from "./SiteContext";
 import { Reveal, SectionHead } from "./Reveal";
-import { EDUCATION, ROLES, TOOLKIT, type Role } from "@/lib/content";
+import { ArrowUpRight } from "lucide-react";
+import { CASES, EDUCATION, ROLES, TOOLKIT, type Role } from "@/lib/content";
 
 const START = 2016;
 const END = 2027;
@@ -150,6 +151,7 @@ export function Experience() {
 }
 
 function RoleCard({ r, compact = false }: { r: Role; compact?: boolean }) {
+  const { goToCase } = useSite();
   return (
     <div className="grid gap-5 rounded-xl border border-rule bg-bg p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div>
@@ -161,14 +163,36 @@ function RoleCard({ r, compact = false }: { r: Role; compact?: boolean }) {
         {r.clients && <p className="mt-1 text-[13px] text-muted">Clients: {r.clients}</p>}
         {!compact && <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{r.summary}</p>}
       </div>
-      <ul className="space-y-2.5 self-center">
-        {(compact ? r.wins.slice(0, 2) : r.wins).map((w) => (
-          <li key={w} className="flex gap-3 text-[15px] leading-snug">
-            <span className="mt-[9px] h-px w-3 shrink-0 bg-accent" />
-            {w}
-          </li>
-        ))}
-      </ul>
+      {r.caseIds ? (
+        <div className="self-center">
+          <p className="text-[13px] text-muted">Case studies from this role</p>
+          <ul className="mt-2 space-y-1.5">
+            {r.caseIds.map((id) => {
+              const c = CASES.find((x) => x.id === id)!;
+              return (
+                <li key={id}>
+                  <button
+                    onClick={() => goToCase(id)}
+                    className="group inline-flex items-start gap-1.5 text-left text-[15px] leading-snug text-ink hover:text-accent"
+                  >
+                    {c.title}
+                    <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-faint group-hover:text-accent" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : (
+        <ul className="space-y-2.5 self-center">
+          {(compact ? r.wins.slice(0, 2) : r.wins).map((w) => (
+            <li key={w} className="flex gap-3 text-[15px] leading-snug">
+              <span className="mt-[9px] h-px w-3 shrink-0 bg-accent" />
+              {w}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

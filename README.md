@@ -6,12 +6,12 @@ An editorial, data-forward portfolio. Its signature feature is a **reading-depth
 
 | Section | What it does |
 | --- | --- |
-| Intro | Positioning, the reading-depth control, and six outcome tiles that link to the matching case study |
-| Case studies | Five projects: problem, research, diagnosis, and what shipped, each with an outcome chart |
+| Intro | Positioning line, reading-depth control, and recent clients |
+| Story | Pre-med → systems → health tech, with a scroll-drawn timeline |
+| Case studies | Four projects: problem, research, diagnosis, and what shipped, each with an outcome chart |
 | Decision log | Build, buy, rebuild, and don't-build decisions, with what each was worth |
 | AI | The Claude Code release-notes routine and the shared agent skills |
 | Experience | Career strip chart, education, and toolkit |
-| Principles | Operating principles, each linked to evidence on the page |
 | Contact | Copy email, LinkedIn, a 30-second share link, and a FHIR R4 Practitioner view |
 
 Press ⌘K (or tap the search icon) to jump anywhere.

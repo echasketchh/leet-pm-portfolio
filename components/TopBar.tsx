@@ -8,6 +8,7 @@ import { DepthControl } from "./DepthControl";
 import { PROFILE } from "@/lib/content";
 
 export const NAV = [
+  { id: "story", label: "Story" },
   { id: "work", label: "Work" },
   { id: "decisions", label: "Decisions" },
   { id: "ai", label: "AI" },

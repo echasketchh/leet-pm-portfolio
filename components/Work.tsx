@@ -17,7 +17,7 @@ export function Work() {
           lede={
             depth === "brief"
               ? "Headlines only. Switch to 3 min for the detail behind each result."
-              : "Five projects: the problem, what I found, what I decided, and what shipped."
+              : "Four projects: the problem, what I found, what I decided, and what shipped."
           }
         />
 

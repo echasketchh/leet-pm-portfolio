@@ -1,11 +1,11 @@
 import { SiteProvider } from "@/components/SiteContext";
 import { TopBar } from "@/components/TopBar";
 import { Hero } from "@/components/Hero";
+import { Story } from "@/components/Story";
 import { Work } from "@/components/Work";
 import { Decisions } from "@/components/Decisions";
 import { AiSection } from "@/components/AiSection";
 import { Experience } from "@/components/Experience";
-import { Principles } from "@/components/Principles";
 import { Contact } from "@/components/Contact";
 import { CommandPalette } from "@/components/CommandPalette";
 
@@ -21,11 +21,11 @@ export default function Home() {
       <TopBar />
       <main>
         <Hero />
+        <Story />
         <Work />
         <Decisions />
         <AiSection />
         <Experience />
-        <Principles />
         <Contact />
       </main>
       <CommandPalette />

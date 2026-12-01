@@ -11,22 +11,6 @@ export const PROFILE = {
   years: "8+",
 };
 
-export type Glance = {
-  value: string;
-  label: string;
-  caption: string;
-  caseId?: string;
-};
-
-export const GLANCE: Glance[] = [
-  { value: "$5.5M", label: "ARR retained", caption: "40–50% of a client's annual revenue", caseId: "retention" },
-  { value: "220K+", label: "patients served", caption: "0→1 telehealth platform in 12 months", caseId: "telehealth" },
-  { value: "40→70%", label: "activation", caption: "clinician onboarding redesign", caseId: "activation" },
-  { value: "2×", label: "provider adoption", caption: "SMART on FHIR SSO into the EHR", caseId: "adoption" },
-  { value: "5 min", label: "weekly release notes", caption: "down from 3–5 hours, with Claude Code", caseId: "ai" },
-  { value: "$10M+", label: "combined impact", caption: "revenue impact and cost savings" },
-];
-
 export type Chart =
   | { kind: "share"; title: string; from: number; to: number; note: string }
   | {
@@ -62,7 +46,7 @@ export const CASES: CaseStudy[] = [
   {
     id: "retention",
     index: "01",
-    title: "Keeping a $5.5M account by sitting with the nurses",
+    title: "Keeping the largest customer from leaving",
     problem: "The largest customer was considering a competitor.",
     org: "Navigating Care · via FortyAU",
     context: "Oncology patient-engagement platform",
@@ -97,7 +81,7 @@ export const CASES: CaseStudy[] = [
   {
     id: "telehealth",
     index: "02",
-    title: "A 0→1 primary-care telehealth platform for 220K+ patients",
+    title: "Launching a text-first primary care platform",
     problem: "A care team needed its own platform, built from scratch.",
     org: "One to One Health · via FortyAU",
     context: "Text-first primary care, described as “Slack for healthcare”",
@@ -132,7 +116,7 @@ export const CASES: CaseStudy[] = [
   {
     id: "adoption",
     index: "03",
-    title: "Doubling provider adoption by removing a login",
+    title: "Removing the login that kept providers away",
     problem: "Providers weren't using a clinical decision support tool.",
     org: "ProMPT · Navigating Care · via FortyAU",
     context: "Oncology clinical decision support",
@@ -164,7 +148,7 @@ export const CASES: CaseStudy[] = [
   {
     id: "activation",
     index: "04",
-    title: "Taking a pre-PMF clinician app from 40% to 70% activation",
+    title: "Fixing onboarding for a clinician wellbeing app",
     problem: "Clinicians signed up, then dropped off during onboarding.",
     org: "Arena Labs · Arena Strive",
     context: "Wearables and 1:1 coaching to reduce burnout for ED and frontline clinicians",
@@ -173,8 +157,6 @@ export const CASES: CaseStudy[] = [
     outcomes: [
       { value: "40→70%", label: "activation" },
       { value: "−30→+40", label: "NPS" },
-      { value: "3×", label: "engineering velocity" },
-      { value: "~$1M", label: "engineering investment secured" },
     ],
     chart: {
       kind: "slopes",
@@ -193,44 +175,19 @@ export const CASES: CaseStudy[] = [
       "Redesigned onboarding to surface immediate value and cut unnecessary steps",
       "Built the first product metrics framework: activation and engagement (biometric syncs, coach messages, lesson completions)",
       "Drove onboarding improvements and outreach strategies from the new metrics",
-      "Built a data-backed case for a full rebuild and secured ~$1M in engineering investment",
     ],
     note: "Came in with a 30-60-90 plan and one-year OKRs: define clinician value, tie engagement to hospital ROI, and fix activation.",
   },
-  {
-    id: "ai",
-    index: "05",
-    title: "Shared agent skills for a product and design team",
-    problem: "A product team was using AI inconsistently.",
-    org: "FortyAU · product & design team",
-    context: "~10-person product and design org",
-    role: "AI adoption lead",
-    tags: ["Claude Code", "Agent skills", "Team enablement"],
-    outcomes: [
-      { value: "5 min", label: "weekly release notes, from 3–5 hrs" },
-      { value: "~10", label: "PMs & designers trained" },
-      { value: "Monthly", label: "AI trainings" },
-    ],
-    chart: {
-      kind: "bars",
-      title: "Weekly release-notes prep, minutes",
-      rows: [
-        { label: "Manual", value: 240, range: [180, 300], display: "3–5 hrs" },
-        { label: "Claude Code", value: 5, display: "5-min review", accent: true },
-      ],
-    },
-    heard: "The product and design team used AI inconsistently, and a lot of the output was low quality.",
-    observed:
-      "PRDs, Jira tickets, and weekly release notes took hours to write and varied in quality from person to person.",
-    concluded:
-      "The team needed shared, repeatable workflows that everyone could use and trust.",
-    shipped: [
-      "Built and distributed reusable agent skills for PRDs, Jira tickets, and release notes",
-      "Ran monthly AI trainings with feedback loops to improve the skills",
-      "Shipped a fully automated Claude Code routine for weekly release notes",
-    ],
-  },
 ];
+
+export const AI_CHART: Chart = {
+  kind: "bars",
+  title: "Weekly release-notes prep, minutes",
+  rows: [
+    { label: "Manual", value: 240, range: [180, 300], display: "3–5 hrs" },
+    { label: "Claude Code", value: 5, display: "5-min review", accent: true },
+  ],
+};
 
 export type Decision = {
   call: "Don't build" | "Build" | "Buy" | "Rebuild";
@@ -278,39 +235,6 @@ export const DECISIONS: Decision[] = [
   },
 ];
 
-export const PRINCIPLES: { title: string; body: string; evidence: string; caseId?: string; anchor?: string }[] = [
-  {
-    title: "Sit with the people who do the work.",
-    body: "I spend time with the people who use the product before writing requirements.",
-    evidence: "Embedded with nurses → $5.5M account retained",
-    caseId: "retention",
-  },
-  {
-    title: "Test the riskiest assumption first.",
-    body: "Run a pilot or a survey before committing engineering time.",
-    evidence: "$5M+ and a 3–6 month build avoided",
-    anchor: "decisions",
-  },
-  {
-    title: "Define the metric before the roadmap.",
-    body: "Agree on how success is measured before deciding what to build.",
-    evidence: "First metrics framework → NPS −30 → +40",
-    caseId: "activation",
-  },
-  {
-    title: "Meet clinicians where they already work.",
-    body: "Extra logins and steps reduce adoption.",
-    evidence: "SSO inside the EHR → 2× provider adoption",
-    caseId: "adoption",
-  },
-  {
-    title: "Build tools the whole team can use.",
-    body: "Shared, repeatable AI workflows help more than one person's prompts.",
-    evidence: "Shared agent skills → 3–5 hrs to 5 min, weekly",
-    caseId: "ai",
-  },
-];
-
 export type Role = {
   id: string;
   company: string;
@@ -322,6 +246,7 @@ export type Role = {
   clients?: string;
   summary: string;
   wins: string[];
+  caseIds?: string[];
 };
 
 export const ROLES: Role[] = [
@@ -334,6 +259,7 @@ export const ROLES: Role[] = [
     present: true,
     domain: "Health tech",
     clients: "One to One Health · Bloom Healthcare · Navigating Care",
+    caseIds: ["telehealth", "retention", "adoption"],
     summary:
       "Product consultancy for health tech clients. Own strategy, roadmap, 0→1 delivery, and iteration alongside engineering, design, clinical stakeholders, and GTM.",
     wins: [
@@ -350,6 +276,7 @@ export const ROLES: Role[] = [
     start: 2025,
     end: 2026.3,
     domain: "Health tech",
+    caseIds: ["activation"],
     summary:
       "Early-stage B2B startup using wearable data and 1:1 coaching to reduce burnout among ED and frontline clinicians.",
     wins: [
@@ -371,7 +298,6 @@ export const ROLES: Role[] = [
     wins: [
       "+4% conversion and +$6M revenue from better vehicle and credit data",
       "$1.4M saved annually through system performance",
-      "$1M OPEX cut by moving document generation in-house",
       "+2.5% profit per transaction via automated tax calculations",
     ],
   },
@@ -387,7 +313,6 @@ export const ROLES: Role[] = [
       "Enterprise digital transformation: roadmaps, vendor evaluation, and delivery for financial planning and identity resolution.",
     wins: [
       "2,900+ hours/yr saved automating planning for a $45M budget across 30+ departments",
-      "Led identity resolution platform selection, forecasting $20M revenue uplift",
     ],
   },
   {
@@ -457,3 +382,24 @@ export const RELEASE_PIPELINE = [
   { step: "Draft", detail: "clinic-facing highlights" },
   { step: "PM review", detail: "5 minutes" },
 ];
+
+// Origin story — from Martin directly: pre-med, inspired by his grandfather (a gynecologist).
+export const STORY = [
+  {
+    when: "The start",
+    title: "Pre-med",
+    body: "My grandfather was a gynecologist. I started on the pre-med path because I wanted to do what he did.",
+  },
+  {
+    when: "The detour",
+    title: "Systems",
+    body: "I earned a chemical engineering degree instead, then spent years fixing systems: production lines at BASF, enterprise software at Accenture, lending at The Savings Group.",
+  },
+  {
+    when: "Full circle",
+    title: "Health tech",
+    body: "A doctor sees patients one at a time. The telehealth platform I helped launch serves more than 220,000. That's the scale I want to work at.",
+  },
+];
+
+export const RECENT_WORK = ["Navigating Care", "One to One Health", "Bloom Healthcare", "Arena Labs"];

@@ -4,9 +4,8 @@ import { motion } from "framer-motion";
 import { useSite } from "./SiteContext";
 import { Reveal, SectionHead } from "./Reveal";
 import { ChartView } from "./Charts";
-import { CASES, RELEASE_PIPELINE, SKILLS_BUILT } from "@/lib/content";
+import { AI_CHART, RELEASE_PIPELINE, SKILLS_BUILT } from "@/lib/content";
 
-const aiChart = CASES.find((c) => c.id === "ai")!.chart;
 
 export function AiSection() {
   const { depth } = useSite();
@@ -28,7 +27,7 @@ export function AiSection() {
                 </p>
                 <Pipeline />
                 <div className="mt-8 border-t border-night-rule pt-6">
-                  <ChartView chart={aiChart} dark />
+                  <ChartView chart={AI_CHART} dark />
                 </div>
               </div>
             </Reveal>

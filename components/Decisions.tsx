@@ -11,11 +11,6 @@ const CALL_STYLE: Record<Decision["call"], string> = {
   Rebuild: "border-accent/40 bg-accent-soft text-accent-ink",
 };
 
-const SUMMARY = [
-  { value: "$5M+", label: "engineering cost avoided after a third-party pilot" },
-  { value: "3–6 mo", label: "build avoided with a pricing survey" },
-  { value: "$20M", label: "revenue uplift forecast from a buy decision" },
-];
 
 export function Decisions() {
   const { depth } = useSite();
@@ -27,18 +22,8 @@ export function Decisions() {
           lede="Five product decisions, how I reached each one, and what it was worth."
         />
 
-        <Reveal>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-3">
-            {SUMMARY.map((s) => (
-              <div key={s.label} className="bg-bg px-5 py-5">
-                <p className="font-serif text-[2.2rem] leading-none text-ink tnum">{s.value}</p>
-                <p className="mt-2 text-[13px] text-muted">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
 
-        {depth !== "brief" && (
+        {(
           <ol className="mt-10 border-t border-rule">
             {DECISIONS.map((d, i) => (
               <Reveal as="li" key={d.title}>
