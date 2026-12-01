@@ -1,93 +1,159 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
-import { DepthControl } from "./DepthControl";
-import { PROFILE, RECENT_WORK } from "@/lib/content";
+import { useEffect, useRef } from "react";
+import { ArrowUpRight, Heart } from "lucide-react";
+import { Ekg } from "./Ekg";
+import { Typewriter } from "./Typewriter";
+import { useSite } from "./SiteContext";
+import { HEADLINES, PROFILE } from "@/lib/content";
+
+const REST = 64;
 
 export function Hero() {
   return (
-    <section id="top" className="relative pt-14" aria-label="Introduction">
-      <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+    <section id="top" className="pt-14" aria-label="Introduction">
+      <div className="mx-auto max-w-5xl px-4 pb-14 pt-14 sm:px-6 sm:pb-20 sm:pt-24">
+        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-16">
           <div className="min-w-0">
             <p className="rise flex items-center gap-3 text-[14px] text-muted">
-              <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-accent-soft lg:hidden">
-                <Image src="/martin-headshot.jpg" alt="" fill sizes="40px" className="object-cover mix-blend-multiply" />
+              <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-accent-soft lg:hidden">
+                <Image src="/martin-headshot.jpg" alt="" fill sizes="36px" className="object-cover mix-blend-multiply" />
               </span>
-              <span>
-                {PROFILE.name} <span className="text-faint">·</span>{" "}
-                <span className="whitespace-nowrap">Product leader, health tech</span>
-              </span>
+              {PROFILE.name} · Product leader, health tech
             </p>
 
             <h1
-              className="rise mt-6 font-serif text-[2.7rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-[4.2rem] lg:text-[5.2rem]"
+              className="rise mt-6 font-serif text-[2.6rem] leading-[1.04] tracking-[-0.02em] text-ink sm:text-[4rem] lg:text-[4.6rem]"
               style={{ animationDelay: "0.08s" }}
             >
               I was going to be a doctor.{" "}
-              <span className="text-accent">Now I build software for them.</span>
+              <span className="sr-only">{HEADLINES[0]}</span>
+              <Typewriter lines={HEADLINES} className="text-accent" />
             </h1>
 
             <p
-              className="rise mt-7 max-w-xl text-[17px] leading-relaxed text-ink-2 sm:text-lg"
+              className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
               style={{ animationDelay: "0.16s" }}
             >
-              {PROFILE.years} years in product, most recently in health tech. I work with physicians,
-              nurses, and care teams to ship products they adopt, and I use Claude Code every day to do
-              it faster.
+              8+ years in product. I turn clinical workflows into software care teams adopt, and I run my
+              product process on Claude Code.
             </p>
 
-            <div
-              className="rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-4"
-              style={{ animationDelay: "0.24s" }}
-            >
+            <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
               <a
-                href="#story"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-medium text-white transition hover:bg-accent-ink"
+                href={PROFILE.cal}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-medium text-white transition hover:bg-accent-ink"
               >
-                Why health tech
-                <ArrowDown size={15} className="transition group-hover:translate-y-0.5" />
+                Book a call <ArrowUpRight size={15} />
               </a>
-              <span className="flex flex-wrap items-center gap-3">
-                <span className="text-[13px] text-muted">Reading time</span>
-                <DepthControl id="hero" />
-              </span>
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-full border border-rule-2 px-5 py-3 text-[14px] font-medium text-ink transition hover:border-ink"
+              >
+                See the work
+              </a>
             </div>
           </div>
 
           <figure className="rise hidden lg:block" style={{ animationDelay: "0.2s" }}>
             <div className="relative">
-              <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-full w-full rounded-[20px] bg-accent" />
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-accent-soft">
-              <Image
-                src="/martin-headshot.jpg"
-                alt="Martin Echavarria"
-                fill
-                priority
-                sizes="300px"
-                className="object-cover mix-blend-multiply"
-              />
+              <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-full w-full rounded-[18px] bg-accent" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-accent-soft">
+                <Image
+                  src="/martin-headshot.jpg"
+                  alt="Martin Echavarria"
+                  fill
+                  priority
+                  sizes="220px"
+                  className="object-cover mix-blend-multiply"
+                />
               </div>
             </div>
-            <figcaption className="mt-7 text-[13px] text-muted">{PROFILE.location}</figcaption>
+            <figcaption className="mt-6 text-[13px] text-muted">{PROFILE.location}</figcaption>
           </figure>
         </div>
 
-        <div
-          className="rise mt-14 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row sm:items-baseline sm:gap-8"
-          style={{ animationDelay: "0.32s" }}
-        >
-          <span className="shrink-0 text-[13px] text-muted">Recent work with</span>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {RECENT_WORK.map((w) => (
-              <li key={w} className="font-serif text-[1.35rem] leading-none text-ink-2 sm:text-[1.5rem]">
-                {w}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <HeartMonitor />
       </div>
     </section>
+  );
+}
+
+function HeartMonitor() {
+  const { boostRef } = useSite();
+  const bpmRef = useRef(REST);
+  const textRef = useRef<HTMLSpanElement>(null);
+  const heartRef = useRef<HTMLSpanElement>(null);
+
+  // Heart rate rises with scroll speed and when you hover a result; it settles at rest.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let target = REST;
+    let raf = 0;
+    const onScroll = () => {
+      const now = performance.now();
+      const v = Math.abs(window.scrollY - lastY) / Math.max(1, now - lastT);
+      lastY = window.scrollY;
+      lastT = now;
+      target = Math.min(150, Math.max(target, REST + v * 55));
+    };
+    const loop = () => {
+      if (boostRef.current > 0) {
+        target = Math.min(150, Math.max(target, REST + boostRef.current));
+        boostRef.current *= 0.96;
+        if (boostRef.current < 0.5) boostRef.current = 0;
+      }
+      target += (REST - target) * 0.012;
+      bpmRef.current += (target - bpmRef.current) * 0.08;
+      if (textRef.current) textRef.current.textContent = String(Math.round(bpmRef.current));
+      raf = requestAnimationFrame(loop);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    raf = requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [boostRef]);
+
+  const onBeat = () => {
+    heartRef.current?.animate(
+      [{ transform: "scale(1)" }, { transform: "scale(1.3)" }, { transform: "scale(1)" }],
+      { duration: 240, easing: "ease-out" }
+    );
+  };
+
+  return (
+    <div
+      className="rise mt-14 flex items-stretch overflow-hidden rounded-2xl border border-rule bg-surface"
+      style={{ animationDelay: "0.32s" }}
+      aria-label="Your heart rate, estimated from how fast you scroll"
+    >
+      <Ekg
+        bpmRef={bpmRef}
+        onBeat={onBeat}
+        color="#0a6b57"
+        className="h-[84px] min-w-0 flex-1 sm:h-[104px]"
+      />
+      <div className="flex w-[118px] shrink-0 flex-col justify-center border-l border-rule px-4 sm:w-[150px]">
+        <span className="flex items-center gap-1.5 text-[12px] text-muted">
+          <span ref={heartRef} className="inline-flex text-accent">
+            <Heart size={11} fill="currentColor" />
+          </span>
+          Your heart rate
+        </span>
+        <span className="mt-0.5 flex items-baseline gap-1">
+          <span ref={textRef} className="text-[2rem] font-semibold leading-none text-ink tnum sm:text-[2.4rem]">
+            {REST}
+          </span>
+          <span className="text-[12px] text-muted">bpm</span>
+        </span>
+        <span className="mt-1 text-[11px] leading-tight text-faint">from scroll speed</span>
+      </div>
+    </div>
   );
 }

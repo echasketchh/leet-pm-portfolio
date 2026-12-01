@@ -1,5 +1,5 @@
-// Every fact on this site comes from Martin's own resumes (2024–2026) and
-// interview-prep notes. Nothing here is invented — if you edit, keep it that way.
+// Every fact on this site comes from Martin's resumes (2024–2026), his notes,
+// or things he told us directly. Do not add invented metrics or details.
 
 export const PROFILE = {
   name: "Martin Echavarria",
@@ -7,71 +7,106 @@ export const PROFILE = {
   location: "Denver, CO",
   email: "mechavarria1@gmail.com",
   linkedin: "https://www.linkedin.com/in/mechavarria1/",
+  cal: "https://cal.com/mechavarria",
   current: "Senior Manager, Product Management at FortyAU",
-  years: "8+",
 };
 
-export type Chart =
-  | { kind: "share"; title: string; from: number; to: number; note: string }
-  | {
-      kind: "bars";
-      title: string;
-      rows: { label: string; value: number; range?: [number, number]; display: string; accent?: boolean }[];
-      note?: string;
-    }
-  | {
-      kind: "slopes";
-      series: { label: string; from: number; to: number; min: number; max: number; fromLabel: string; toLabel: string }[];
-    };
+// "I was going to be a doctor." + one of these, typed and erased in turn.
+export const HEADLINES = [
+  "Now I build software for them.",
+  "Now I build care for millions of patients.",
+  "Now I turn clinical workflows into products.",
+  "Now I put decision support inside the EHR.",
+  "Now I help clinicians beat burnout.",
+  "Now I help care teams answer patients faster.",
+];
+
+export type PathStep = {
+  years?: string;
+  title: string;
+  where: string;
+  body: string;
+  wins?: string[];
+};
+
+export const PATH: PathStep[] = [
+  {
+    title: "Pre-med",
+    where: "University of Pittsburgh",
+    body: "My grandfather, Dr. Hugo Campo, was a gynecologist in Cali, Colombia. I started at Pitt on the pre-med track to follow him.",
+  },
+  {
+    years: "2016–2019",
+    title: "Process engineering",
+    where: "B.S. Chemical Engineering, Pitt · BASF",
+    body: "I switched to chemical engineering and learned to find the bottleneck in a system.",
+    wins: ["$500K saved from production bottlenecks", "2 product launches, +10% market share"],
+  },
+  {
+    years: "2019–2022",
+    title: "Consulting into product",
+    where: "Accenture · Propeller · MBA, University of Colorado",
+    body: "I moved from process to product, shipping platforms for Hewlett Packard Enterprise, Ball, and GAP.",
+    wins: ["0→1 case management tool for 3,000+ employees", "2,900+ hours/yr saved on a $45M budget process"],
+  },
+  {
+    years: "2022–2024",
+    title: "Fintech product",
+    where: "The Savings Group",
+    body: "I owned the roadmap for an auto lending marketplace: conversion, data quality, and unit economics.",
+    wins: ["+4% conversion, +$6M revenue", "$1.4M/yr saved through platform performance"],
+  },
+  {
+    years: "2024–now",
+    title: "Health tech",
+    where: "FortyAU · Arena Labs",
+    body: "Back to medicine, at scale. The products I work on serve millions of patients.",
+  },
+];
+
+export type Metric = {
+  label: string;
+  before: number;
+  after: number;
+  min: number;
+  max: number;
+  format: (v: number) => string;
+};
 
 export type CaseStudy = {
   id: string;
-  index: string;
   title: string;
-  problem: string; // one-line framing of the problem a hiring team might have
+  problem: string;
   org: string;
-  context: string;
   role: string;
-  tags: string[];
-  outcomes: { value: string; label: string }[];
-  chart: Chart;
-  heard: string;
-  observed: string;
-  concluded: string;
+  result: { value: string; label: string };
+  support: { value: string; label: string }[];
+  metrics?: Metric[]; // before/after slider
+  share?: { from: number; to: number }; // share-of-revenue bar
+  research: string;
+  diagnosis: string;
   shipped: string[];
-  note?: string;
 };
+
+const pct = (v: number) => `${Math.round(v)}%`;
 
 export const CASES: CaseStudy[] = [
   {
     id: "retention",
-    index: "01",
-    title: "Keeping the largest customer from leaving",
-    problem: "The largest customer was considering a competitor.",
+    title: "Kept the largest customer from leaving",
+    problem: "An oncology platform's largest customer was evaluating a competitor.",
     org: "Navigating Care · via FortyAU",
-    context: "Oncology patient-engagement platform",
     role: "Senior PM",
-    tags: ["Oncology", "Secure messaging", "Enterprise SaaS"],
-    outcomes: [
-      { value: "$5.5M", label: "ARR retained" },
+    result: { value: "$5.5M", label: "ARR retained" },
+    support: [
       { value: "40–50%", label: "of annual revenue" },
-      { value: "4+", label: "nurse workflow fixes shipped" },
+      { value: "4+", label: "nurse workflow fixes" },
     ],
-    chart: {
-      kind: "share",
-      title: "Share of annual revenue tied to the account",
-      from: 40,
-      to: 50,
-      note: "Retained against a major competitor",
-    },
-    heard:
-      "The account made up 40–50% of annual revenue, and its nurses were frustrated with day-to-day patient messaging.",
-    observed:
-      "I spent time with frontline nurses and nurse managers to see how they worked. The patient portal and secure messaging drove the most revenue and caused the most frustration.",
-    concluded:
-      "The churn risk came from daily friction in the nurses' inbox, so that is where the fixes had to go.",
+    share: { from: 40, to: 50 },
+    research:
+      "Worked alongside frontline nurses and nurse managers. Secure messaging drove the most revenue and caused the most frustration.",
+    diagnosis: "The churn risk lived in the nurses' inbox, so the fixes went there.",
     shipped: [
-      "Formed a focused tiger squad around the account",
       "Batch attachments for bulk patient messaging",
       "Provider reassignment",
       "Message previews for faster triage",
@@ -80,268 +115,134 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: "telehealth",
-    index: "02",
-    title: "Launching a text-first primary care platform",
-    problem: "A care team needed its own platform, built from scratch.",
+    title: "Launched a 0→1 text-first primary care platform",
+    problem: "A care team was delivering primary care over text across disconnected third-party tools.",
     org: "One to One Health · via FortyAU",
-    context: "Text-first primary care, described as “Slack for healthcare”",
-    role: "Senior PM · led a team of ~10",
-    tags: ["Telehealth", "Care coordination", "0→1"],
-    outcomes: [
-      { value: "220K+", label: "patients served" },
+    role: "Senior PM, team of ~10",
+    result: { value: "220K+", label: "patients served" },
+    support: [
       { value: "12 mo", label: "zero to launch" },
-      { value: "~30%", label: "faster response times" },
+      { value: "~30%", label: "faster responses" },
     ],
-    chart: {
-      kind: "bars",
-      title: "Care-team response time, relative",
-      rows: [
-        { label: "Before", value: 100, display: "baseline" },
-        { label: "After", value: 70, display: "~30% faster", accent: true },
-      ],
-    },
-    heard:
-      "Physicians, nurses, and care-team members were delivering primary care over text, stitched together across third-party tools.",
-    observed:
-      "Mapped the care workflow end to end with the clinicians who run it: pre-intake, care, close, charting and tasks, archive, and follow-up.",
-    concluded:
-      "The care team needed one secure place to communicate and coordinate, with requirements taken from how clinicians already worked.",
+    metrics: [
+      {
+        label: "Care-team response time (relative)",
+        before: 100,
+        after: 70,
+        min: 0,
+        max: 100,
+        format: (v) => (v >= 99.5 ? "baseline" : `−${Math.round(100 - v)}%`),
+      },
+    ],
+    research:
+      "Mapped the care workflow with the clinicians who run it: pre-intake, care, close, charting, archive, follow-up.",
+    diagnosis: "The team needed one secure place to communicate and coordinate, built around that workflow.",
     shipped: [
-      "Owned product strategy, roadmap, and 0→1 delivery",
-      "Led a cross-functional team of ~10",
-      "Translated physician and nurse workflows into product requirements",
-      "Shipped secure communication and care coordination in 12 months",
+      "Product strategy, roadmap, and 0→1 delivery",
+      "Secure messaging and care coordination",
+      "Requirements translated from physician and nurse workflows",
     ],
   },
   {
     id: "adoption",
-    index: "03",
-    title: "Removing the login that kept providers away",
-    problem: "Providers weren't using a clinical decision support tool.",
+    title: "Doubled provider adoption with single sign-on",
+    problem: "Providers weren't using an oncology clinical decision support tool.",
     org: "ProMPT · Navigating Care · via FortyAU",
-    context: "Oncology clinical decision support",
     role: "Senior PM",
-    tags: ["Clinical decision support", "SMART on FHIR", "EHR integration"],
-    outcomes: [
-      { value: "2×", label: "provider adoption" },
-      { value: "SSO", label: "SMART on FHIR, into OncoEMR" },
+    result: { value: "2×", label: "provider adoption" },
+    support: [
+      { value: "SMART on FHIR", label: "SSO into OncoEMR" },
       { value: "2", label: "engineering teams aligned" },
     ],
-    chart: {
-      kind: "bars",
-      title: "Provider adoption, relative",
-      rows: [
-        { label: "Before", value: 1, display: "1×" },
-        { label: "After SSO", value: 2, display: "2×", accent: true },
-      ],
-    },
-    heard: "ProMPT is an oncology clinical decision support tool that providers opened separately from their EHR.",
-    observed:
-      "Provider feedback pointed to one thing: login friction. Leaving the EHR to sign into another tool was the primary adoption barrier.",
-    concluded: "Adoption was blocked by access, so the fix was single sign-on from the EHR providers already used.",
+    metrics: [
+      {
+        label: "Provider adoption (relative)",
+        before: 1,
+        after: 2,
+        min: 0,
+        max: 2,
+        format: (v) => `${v.toFixed(1)}×`,
+      },
+    ],
+    research: "Provider feedback pointed to one barrier: leaving the EHR to log in to another tool.",
+    diagnosis: "An access problem, not a value problem.",
     shipped: [
-      "Led a SMART on FHIR single sign-on integration",
-      "Coordinated Navigating Care engineering and Flatiron OncoEMR teams",
-      "Removed the separate login between OncoEMR and ProMPT",
+      "SMART on FHIR single sign-on from OncoEMR",
+      "Delivery across Navigating Care and Flatiron engineering",
     ],
   },
   {
     id: "activation",
-    index: "04",
-    title: "Fixing onboarding for a clinician wellbeing app",
-    problem: "Clinicians signed up, then dropped off during onboarding.",
-    org: "Arena Labs · Arena Strive",
-    context: "Wearables and 1:1 coaching to reduce burnout for ED and frontline clinicians",
+    title: "Raised activation from 40% to 70% before product-market fit",
+    problem: "Clinicians signed up for a burnout app, then dropped off during onboarding.",
+    org: "Arena Labs",
     role: "Head of Product (Fractional)",
-    tags: ["Wearables", "Clinician wellbeing", "B2B", "Mobile"],
-    outcomes: [
-      { value: "40→70%", label: "activation" },
-      { value: "−30→+40", label: "NPS" },
+    result: { value: "70%", label: "activation, from 40%" },
+    support: [{ value: "+40", label: "NPS, from −30" }],
+    metrics: [
+      { label: "Activation", before: 40, after: 70, min: 0, max: 100, format: pct },
+      {
+        label: "NPS",
+        before: -30,
+        after: 40,
+        min: -100,
+        max: 100,
+        format: (v) => (Math.round(v) > 0 ? `+${Math.round(v)}` : `${Math.round(v)}`.replace("-", "−")),
+      },
     ],
-    chart: {
-      kind: "slopes",
-      series: [
-        { label: "Activation", from: 40, to: 70, min: 0, max: 100, fromLabel: "~40%", toLabel: "~70%" },
-        { label: "NPS", from: -30, to: 40, min: -100, max: 100, fromLabel: "−30", toLabel: "+40" },
-      ],
-    },
-    heard:
-      "The product was pre-product-market fit, built on legacy tech, with no shared definition of success.",
-    observed:
-      "Ran clinician interviews alongside Sentry drop-off analysis to find exactly where and why people left. There was no metrics framework to tell engagement from noise.",
-    concluded:
-      "Onboarding asked for too much before giving anything back, and the team had no agreed way to measure progress.",
+    research: "Clinician interviews plus Sentry drop-off analysis showed where and why people left.",
+    diagnosis: "Onboarding asked for too much before giving value, and no metric defined success.",
     shipped: [
-      "Redesigned onboarding to surface immediate value and cut unnecessary steps",
-      "Built the first product metrics framework: activation and engagement (biometric syncs, coach messages, lesson completions)",
-      "Drove onboarding improvements and outreach strategies from the new metrics",
+      "Onboarding that surfaces value first and cuts steps",
+      "The first metrics framework: activation and engagement",
+      "Outreach driven by the new metrics",
     ],
-    note: "Came in with a 30-60-90 plan and one-year OKRs: define clinician value, tie engagement to hospital ROI, and fix activation.",
   },
 ];
 
-export const AI_CHART: Chart = {
-  kind: "bars",
-  title: "Weekly release-notes prep, minutes",
-  rows: [
-    { label: "Manual", value: 240, range: [180, 300], display: "3–5 hrs" },
-    { label: "Claude Code", value: 5, display: "5-min review", accent: true },
-  ],
-};
-
-export type Decision = {
-  call: "Don't build" | "Build" | "Buy" | "Rebuild";
-  title: string;
-  where: string;
-  how: string;
-  result: string;
-};
-
-export const DECISIONS: Decision[] = [
+export const DIDNT_BUILD = [
   {
-    call: "Don't build",
-    title: "Messaging templates as a major platform feature",
+    title: "Messaging templates",
     where: "FortyAU client",
-    how: "Proposed and led a third-party pilot, then used measured efficiency gains and cost analysis to recommend against building.",
+    how: "Ran a third-party pilot and measured the efficiency gain against the cost.",
     result: "$5M+ in engineering and maintenance avoided",
   },
   {
-    call: "Don't build",
-    title: "A direct-to-consumer coaching offering",
+    title: "A direct-to-consumer offer",
     where: "Arena Labs",
-    how: "Ran a demand and pricing survey with real users first. Demand was low and willingness to pay sat below profitability.",
+    how: "Ran a demand and pricing survey. Willingness to pay fell below profitability.",
     result: "3–6 month build avoided",
-  },
-  {
-    call: "Rebuild",
-    title: "The core product",
-    where: "Arena Labs",
-    how: "Built a data-backed case on feature gaps and tech debt, and aligned leadership on a full rebuild.",
-    result: "~$1M invested → 3× engineering velocity",
-  },
-  {
-    call: "Build",
-    title: "Document generation, in-house",
-    where: "The Savings Group",
-    how: "Migrated document generation off a third-party provider and onto an internal system.",
-    result: "$1M OPEX reduced",
-  },
-  {
-    call: "Buy",
-    title: "A customer identity resolution platform",
-    where: "GAP · via Propeller",
-    how: "Led the vendor evaluation and selection.",
-    result: "$20M potential revenue uplift forecast",
   },
 ];
 
-export type Role = {
-  id: string;
-  company: string;
-  role: string;
-  start: number;
-  end: number;
-  present?: boolean;
-  domain: "Health tech" | "FinTech" | "Enterprise" | "Manufacturing";
-  clients?: string;
-  summary: string;
-  wins: string[];
-  caseIds?: string[];
-};
-
-export const ROLES: Role[] = [
+// Claude Code skills, mapped to the delivery lifecycle. Described generically:
+// the repo is private and client-specific.
+export const SDLC = [
   {
-    id: "fortyau",
-    company: "FortyAU",
-    role: "Senior Manager, Product Management",
-    start: 2024,
-    end: 2026.95,
-    present: true,
-    domain: "Health tech",
-    clients: "One to One Health · Bloom Healthcare · Navigating Care",
-    caseIds: ["telehealth", "retention", "adoption"],
-    summary:
-      "Product consultancy for health tech clients. Own strategy, roadmap, 0→1 delivery, and iteration alongside engineering, design, clinical stakeholders, and GTM.",
-    wins: [
-      "0→1 telehealth platform for 220K+ patients in 12 months",
-      "Retained a $5.5M ARR account at risk of churn",
-      "2× provider adoption of ProMPT via SMART on FHIR SSO",
-      "Weekly release notes from 3–5 hrs to a 5-min review with Claude Code",
-    ],
+    stage: "Discover",
+    skill: "Support investigation",
+    what: "Turns a clinic-reported issue into verified findings: the code path, recent releases, and existing tickets.",
   },
   {
-    id: "arena",
-    company: "Arena Labs",
-    role: "Head of Product (Fractional)",
-    start: 2025,
-    end: 2026.3,
-    domain: "Health tech",
-    caseIds: ["activation"],
-    summary:
-      "Early-stage B2B startup using wearable data and 1:1 coaching to reduce burnout among ED and frontline clinicians.",
-    wins: [
-      "Activation ~40% → ~70%",
-      "NPS −30 → +40",
-      "~$1M engineering investment secured, 3× velocity",
-      "Avoided a 3–6 month D2C build",
-    ],
+    stage: "Define",
+    skill: "PRD writer",
+    what: "Writes the spec in one structure: current state, requirements, launch plan.",
   },
   {
-    id: "tsg",
-    company: "The Savings Group",
-    role: "Product Manager",
-    start: 2022,
-    end: 2024,
-    domain: "FinTech",
-    summary:
-      "FinTech marketplace for auto financing and loan origination. Partnered with executive leadership on acquisition, transaction profitability, and platform performance.",
-    wins: [
-      "+4% conversion and +$6M revenue from better vehicle and credit data",
-      "$1.4M saved annually through system performance",
-      "+2.5% profit per transaction via automated tax calculations",
-    ],
+    stage: "Build",
+    skill: "Local run",
+    what: "Runs a branch locally and captures real screenshots for design and QA review.",
   },
   {
-    id: "propeller",
-    company: "Propeller Consulting",
-    role: "Product Management Consultant",
-    start: 2021,
-    end: 2022,
-    domain: "Enterprise",
-    clients: "Ball Corporation · GAP",
-    summary:
-      "Enterprise digital transformation: roadmaps, vendor evaluation, and delivery for financial planning and identity resolution.",
-    wins: [
-      "2,900+ hours/yr saved automating planning for a $45M budget across 30+ departments",
-    ],
+    stage: "Release",
+    skill: "Release notes",
+    what: "Turns git history, Jira fix versions, and process docs into clinic-facing highlights.",
+    stat: "3–5 hrs → 5 min, weekly",
   },
   {
-    id: "accenture",
-    company: "Accenture",
-    role: "Product Management Consultant",
-    start: 2019,
-    end: 2021,
-    domain: "Enterprise",
-    clients: "Hewlett Packard Enterprise",
-    summary:
-      "Led cross-functional teams delivering a 0→1 case management platform and a professional services automation tool to 3,000+ employees.",
-    wins: [
-      "50% faster ticket submission with an MVP digital case management tool",
-      "$2.7M/yr saved by deploying a sales forecasting platform",
-    ],
-  },
-  {
-    id: "basf",
-    company: "BASF",
-    role: "Product Optimization Analyst",
-    start: 2016,
-    end: 2019,
-    domain: "Manufacturing",
-    summary: "Product optimization and cost reduction across engineering and commercial teams.",
-    wins: [
-      "$500K saved by finding production bottlenecks",
-      "Launched 2 products → +10% market share in year one",
-    ],
+    stage: "Maintain",
+    skill: "Deprecation scoping",
+    what: "Finds every dependency and usage before a feature is removed, then proposes the tickets.",
   },
 ];
 
@@ -351,55 +252,3 @@ export const EDUCATION = [
   { school: "Reforge", detail: "Mastering Product Management" },
   { school: "Scrum Alliance", detail: "Certified Scrum Product Owner" },
 ];
-
-export const TOOLKIT: { group: string; items: string[] }[] = [
-  { group: "AI", items: ["Claude Code", "Agent skills", "Cursor", "MCP integrations"] },
-  { group: "Health data", items: ["FHIR", "HL7", "SMART on FHIR", "EHR integrations"] },
-  { group: "Analytics", items: ["SQL", "Snowflake", "MySQL Workbench", "Google Analytics", "Sentry", "DataDog"] },
-  { group: "Research & design", items: ["Figma", "Miro", "Typeform", "SurveyMonkey"] },
-  { group: "Delivery", items: ["Jira", "Linear", "Confluence", "Notion", "GitHub", "GitLab", "Unleash"] },
-];
-
-export const SKILLS_BUILT = [
-  {
-    name: "PRD writer",
-    what: "Writes PRDs in one structure (Proposal, Design, Requirements, Launch) that is ready for grooming.",
-  },
-  {
-    name: "Jira ticket writer",
-    what: "Stories, bugs, and epics with consistent structure, proper issue links, and SDLC-aware hygiene.",
-  },
-  {
-    name: "Release notes routine",
-    what: "Combines git history, Jira fix versions, and Confluence context into release highlights. Runs automatically in Claude Code.",
-  },
-];
-
-export const RELEASE_PIPELINE = [
-  { step: "Git history", detail: "commits in the release" },
-  { step: "Jira fix version", detail: "what shipped, by ticket" },
-  { step: "Confluence", detail: "process and audience" },
-  { step: "Draft", detail: "clinic-facing highlights" },
-  { step: "PM review", detail: "5 minutes" },
-];
-
-// Origin story — from Martin directly: pre-med, inspired by his grandfather (a gynecologist).
-export const STORY = [
-  {
-    when: "The start",
-    title: "Pre-med",
-    body: "My grandfather was a gynecologist. I started on the pre-med path because I wanted to do what he did.",
-  },
-  {
-    when: "The detour",
-    title: "Systems",
-    body: "I earned a chemical engineering degree instead, then spent years fixing systems: production lines at BASF, enterprise software at Accenture, lending at The Savings Group.",
-  },
-  {
-    when: "Full circle",
-    title: "Health tech",
-    body: "A doctor sees patients one at a time. The telehealth platform I helped launch serves more than 220,000. That's the scale I want to work at.",
-  },
-];
-
-export const RECENT_WORK = ["Navigating Care", "One to One Health", "Bloom Healthcare", "Arena Labs"];

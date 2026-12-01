@@ -2,15 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Copy, FileText, Gauge, Linkedin, Mail, Search } from "lucide-react";
-import { DEPTHS, useSite } from "./SiteContext";
+import { ArrowRight, Calendar, Code2, Copy, FileText, Linkedin, Mail, Search } from "lucide-react";
+import { useSite } from "./SiteContext";
 import { NAV } from "./TopBar";
 import { CASES, PROFILE } from "@/lib/content";
 
 type Item = { id: string; group: string; label: string; hint?: string; icon: React.ReactNode; run: () => void };
 
 export function CommandPalette() {
-  const { paletteOpen, setPaletteOpen, goToCase, setDepth } = useSite();
+  const { paletteOpen, setPaletteOpen, goToCase, setSourceOpen } = useSite();
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -41,17 +41,27 @@ export function CommandPalette() {
         icon: <ArrowRight size={15} />,
         run: () => go(n.id),
       })),
-      ...DEPTHS.map((d) => ({
-        id: `depth-${d.id}`,
-        group: "Reading depth",
-        label: `Read in ${d.label}`,
-        hint: d.hint,
-        icon: <Gauge size={15} />,
+      {
+        id: "book",
+        group: "Contact",
+        label: "Book a call",
+        hint: "cal.com",
+        icon: <Calendar size={15} />,
         run: () => {
-          setDepth(d.id);
+          window.open(PROFILE.cal, "_blank", "noopener,noreferrer");
           close();
         },
-      })),
+      },
+      {
+        id: "source",
+        group: "Fun",
+        label: "View this page as FHIR source",
+        icon: <Code2 size={15} />,
+        run: () => {
+          close();
+          setSourceOpen(true);
+        },
+      },
       {
         id: "copy-email",
         group: "Contact",
@@ -87,7 +97,7 @@ export function CommandPalette() {
         },
       },
     ];
-  }, [goToCase, setDepth, setPaletteOpen]);
+  }, [goToCase, setSourceOpen, setPaletteOpen]);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();

@@ -1,13 +1,12 @@
 import { SiteProvider } from "@/components/SiteContext";
 import { TopBar } from "@/components/TopBar";
 import { Hero } from "@/components/Hero";
-import { Story } from "@/components/Story";
+import { Path } from "@/components/Path";
 import { Work } from "@/components/Work";
-import { Decisions } from "@/components/Decisions";
-import { AiSection } from "@/components/AiSection";
-import { Experience } from "@/components/Experience";
+import { Sdlc } from "@/components/Sdlc";
 import { Contact } from "@/components/Contact";
 import { CommandPalette } from "@/components/CommandPalette";
+import { SourceView } from "@/components/SourceView";
 
 export default function Home() {
   return (
@@ -21,14 +20,13 @@ export default function Home() {
       <TopBar />
       <main>
         <Hero />
-        <Story />
+        <Path />
         <Work />
-        <Decisions />
-        <AiSection />
-        <Experience />
+        <Sdlc />
         <Contact />
       </main>
       <CommandPalette />
+      <SourceView />
     </SiteProvider>
   );
 }

@@ -2,22 +2,19 @@
 
 import { useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Search } from "lucide-react";
+import { Code2, Search } from "lucide-react";
 import { useSite } from "./SiteContext";
-import { DepthControl } from "./DepthControl";
 import { PROFILE } from "@/lib/content";
 
 export const NAV = [
-  { id: "story", label: "Story" },
+  { id: "path", label: "Path" },
   { id: "work", label: "Work" },
-  { id: "decisions", label: "Decisions" },
   { id: "ai", label: "AI" },
-  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
 export function TopBar() {
-  const { setPaletteOpen } = useSite();
+  const { setPaletteOpen, setSourceOpen } = useSite();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
@@ -34,7 +31,7 @@ export function TopBar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-rule bg-bg/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6">
         <a
           href="#top"
           className="min-w-0 shrink whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]"
@@ -57,15 +54,20 @@ export function TopBar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden text-[12px] text-muted md:inline">
-            Read in
-          </span>
-          <div className="hidden sm:block">
-            <DepthControl id="bar" size="sm" />
-          </div>
-          <div className="sm:hidden">
-            <DepthControl id="bar-m" size="sm" />
-          </div>
+          <button
+            onClick={() => setSourceOpen(true)}
+            className="hidden h-8 items-center gap-1.5 rounded-full px-3 text-[13px] text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink sm:flex"
+            aria-label="View this page as FHIR source"
+          >
+            <Code2 size={15} /> View source
+          </button>
+          <button
+            onClick={() => setSourceOpen(true)}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink sm:hidden"
+            aria-label="View this page as FHIR source"
+          >
+            <Code2 size={16} />
+          </button>
           <button
             onClick={() => setPaletteOpen(true)}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink"
@@ -73,6 +75,14 @@ export function TopBar() {
           >
             <Search size={16} />
           </button>
+          <a
+            href={PROFILE.cal}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 shrink-0 rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:bg-accent-ink"
+          >
+            Book a call
+          </a>
         </div>
       </div>
       <motion.div

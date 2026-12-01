@@ -1,20 +1,18 @@
 # Martin Echavarria — Health Tech Product Portfolio
 
-An editorial, data-forward portfolio. Its signature feature is a **reading-depth control** (30 sec / 3 min / Full) that reshapes the whole page, so a recruiter and a hiring manager each get the version they need. `?read=30s` links straight to the short version.
+A minimal, story-led portfolio: pre-med to product, and back to medicine.
 
 ## Sections
 
 | Section | What it does |
 | --- | --- |
-| Intro | Positioning line, reading-depth control, and recent clients |
-| Story | Pre-med → systems → health tech, with a scroll-drawn timeline |
-| Case studies | Four projects: problem, research, diagnosis, and what shipped, each with an outcome chart |
-| Decision log | Build, buy, rebuild, and don't-build decisions, with what each was worth |
-| AI | The Claude Code release-notes routine and the shared agent skills |
-| Experience | Career strip chart, education, and toolkit |
-| Contact | Copy email, LinkedIn, a 30-second share link, and a FHIR R4 Practitioner view |
+| Intro | Typed headline ("I was going to be a doctor. Now I…"), live heart monitor that reacts to scroll speed and to hovering results |
+| Path | Pre-med at Pitt → engineering → consulting → fintech → health tech, on a scroll-drawn timeline |
+| Selected work | Four case studies with before/after sliders and expandable detail, plus "What I didn't build" |
+| AI | Claude Code skills mapped to the delivery lifecycle |
+| Contact | Book a call (cal.com), email, LinkedIn |
 
-Press ⌘K (or tap the search icon) to jump anywhere.
+"View source" (top bar or ⌘K) shows the page as a FHIR R4 Bundle.
 
 ## Content rules
 
