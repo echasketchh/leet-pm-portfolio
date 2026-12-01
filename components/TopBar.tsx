@@ -49,7 +49,7 @@ export function TopBar() {
       <div className="mx-auto flex h-[52px] max-w-6xl items-center gap-3 px-4 sm:px-6">
         <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label="Back to top">
           <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-sig-green/40">
-            <Image src="/headshot.jpg" alt="" fill sizes="28px" className="object-cover" />
+            <Image src="/martin-headshot.jpg" alt="" fill sizes="28px" className="object-cover" />
           </span>
           <span className="truncate font-mono text-[11px] font-semibold tracking-[0.12em] text-mon-text">
             {PROFILE.lastFirst}

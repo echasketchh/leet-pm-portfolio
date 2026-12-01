@@ -111,7 +111,7 @@ export function Hero() {
               className="rise flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] uppercase text-sig-green"
             >
               <span className="lg:hidden relative h-9 w-9 overflow-hidden rounded-full ring-1 ring-sig-green/40">
-                <Image src="/headshot.jpg" alt="" fill sizes="36px" className="object-cover" />
+                <Image src="/martin-headshot.jpg" alt="" fill sizes="36px" className="object-cover" />
               </span>
               <span>
                 {PROFILE.name}
@@ -266,7 +266,7 @@ function Badge() {
         </div>
         <div className="relative mt-3 aspect-square w-full overflow-hidden rounded-xl bg-paper-2">
           <Image
-            src="/headshot.jpg"
+            src="/martin-headshot.jpg"
             alt="Martin Echavarria"
             fill
             sizes="248px"
