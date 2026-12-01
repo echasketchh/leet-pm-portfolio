@@ -1,21 +1,34 @@
-import { Navbar } from "@/components/Navbar";
-import { About } from "@/components/sections/About";
-import { Journey } from "@/components/sections/Journey";
-import { Projects } from "@/components/sections/Projects";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/Footer";
+import { PortfolioProvider } from "@/components/PortfolioContext";
+import { TopBar } from "@/components/TopBar";
+import { Hero } from "@/components/Hero";
+import { Triage } from "@/components/Triage";
+import { Cases } from "@/components/Cases";
+import { Decisions } from "@/components/Decisions";
+import { AiLab } from "@/components/AiLab";
+import { History } from "@/components/History";
+import { Discharge } from "@/components/Discharge";
+import { CommandPalette } from "@/components/CommandPalette";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
+    <PortfolioProvider>
+      <a
+        href="#cases"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-16 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
+      >
+        Skip to case studies
+      </a>
+      <TopBar />
       <main>
-        <About />
-        <Journey />
-        <Projects />
-        <Contact />
+        <Hero />
+        <Triage />
+        <Cases />
+        <Decisions />
+        <AiLab />
+        <History />
+        <Discharge />
       </main>
-      <Footer />
-    </>
+      <CommandPalette />
+    </PortfolioProvider>
   );
 }
