@@ -12,10 +12,8 @@ export function Principles() {
     <section id="principles" className="border-t border-rule">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHead
-          index="05"
-          kicker="Operating principles"
-          title="How I work, with receipts."
-          lede="Every principle here points back to a result on this page."
+          title="How I work"
+          lede="Each principle links to a result above."
         />
         <ol className="mt-10 border-t border-rule">
           {PRINCIPLES.map((p, i) => (

@@ -63,7 +63,7 @@ export const CASES: CaseStudy[] = [
     id: "retention",
     index: "01",
     title: "Keeping a $5.5M account by sitting with the nurses",
-    problem: "Your largest customer is evaluating a competitor.",
+    problem: "The largest customer was considering a competitor.",
     org: "Navigating Care · via FortyAU",
     context: "Oncology patient-engagement platform",
     role: "Senior PM",
@@ -78,14 +78,14 @@ export const CASES: CaseStudy[] = [
       title: "Share of annual revenue tied to the account",
       from: 40,
       to: 50,
-      note: "Retained — not lost to a major competitor",
+      note: "Retained against a major competitor",
     },
     heard:
-      "The largest customer — 40–50% of annual revenue — was at risk of churning to a major competitor. Their nurses were frustrated with day-to-day patient messaging.",
+      "The largest customer, 40–50% of annual revenue, was at risk of churning to a major competitor. Their nurses were frustrated with day-to-day patient messaging.",
     observed:
-      "Embedded with frontline nurses and nurse managers to watch the real workflow. The patient portal and secure messaging were both the biggest revenue driver and the biggest pain point.",
+      "I spent time with frontline nurses and nurse managers to see how they worked. The patient portal and secure messaging drove the most revenue and caused the most frustration.",
     concluded:
-      "This wasn't a relationship problem; it was a workflow problem. Fix the friction nurses hit every day in their inbox and you protect the account.",
+      "The churn risk came from daily friction in the nurses' inbox, so that is where the fixes had to go.",
     shipped: [
       "Formed a focused tiger squad around the account",
       "Batch attachments for bulk patient messaging",
@@ -98,9 +98,9 @@ export const CASES: CaseStudy[] = [
     id: "telehealth",
     index: "02",
     title: "A 0→1 primary-care telehealth platform for 220K+ patients",
-    problem: "You need a new care platform, built from zero.",
+    problem: "A care team needed its own platform, built from scratch.",
     org: "One to One Health · via FortyAU",
-    context: "Text-first primary care — “Slack for healthcare”",
+    context: "Text-first primary care, described as “Slack for healthcare”",
     role: "Senior PM · led a team of ~10",
     tags: ["Telehealth", "Care coordination", "0→1"],
     outcomes: [
@@ -119,9 +119,9 @@ export const CASES: CaseStudy[] = [
     heard:
       "Physicians, nurses, and care-team members were delivering primary care over text, stitched together across third-party tools.",
     observed:
-      "Mapped the real care workflow end to end — pre-intake, care, close, chart & task, archive, follow-up — with the clinicians who run it.",
+      "Mapped the care workflow end to end with the clinicians who run it: pre-intake, care, close, charting and tasks, archive, and follow-up.",
     concluded:
-      "The care team needed one secure place to communicate and coordinate. Requirements had to come from the clinical workflow, not the other way around.",
+      "The care team needed one secure place to communicate and coordinate, with requirements taken from how clinicians already worked.",
     shipped: [
       "Owned product strategy, roadmap, and 0→1 delivery",
       "Led a cross-functional team of ~10",
@@ -133,7 +133,7 @@ export const CASES: CaseStudy[] = [
     id: "adoption",
     index: "03",
     title: "Doubling provider adoption by removing a login",
-    problem: "Clinicians aren't adopting your tool.",
+    problem: "Providers weren't using a clinical decision support tool.",
     org: "ProMPT · Navigating Care · via FortyAU",
     context: "Oncology clinical decision support",
     role: "Senior PM",
@@ -154,7 +154,7 @@ export const CASES: CaseStudy[] = [
     heard: "Provider adoption of ProMPT, an oncology clinical decision support tool, was lagging.",
     observed:
       "Provider feedback pointed to one thing: login friction. Leaving the EHR to sign into another tool was the primary adoption barrier.",
-    concluded: "The adoption problem was an access problem. Meet providers where they already work.",
+    concluded: "Adoption was blocked by access, so the fix was single sign-on from the EHR providers already used.",
     shipped: [
       "Led a SMART on FHIR single sign-on integration",
       "Coordinated Navigating Care engineering and Flatiron OncoEMR teams",
@@ -165,7 +165,7 @@ export const CASES: CaseStudy[] = [
     id: "activation",
     index: "04",
     title: "Taking a pre-PMF clinician app from 40% to 70% activation",
-    problem: "Users sign up, then disappear.",
+    problem: "Clinicians signed up, then dropped off during onboarding.",
     org: "Arena Labs · Arena Strive",
     context: "Wearables and 1:1 coaching to reduce burnout for ED and frontline clinicians",
     role: "Head of Product (Fractional)",
@@ -188,20 +188,20 @@ export const CASES: CaseStudy[] = [
     observed:
       "Ran clinician interviews alongside Sentry drop-off analysis to find exactly where and why people left. There was no metrics framework to tell engagement from noise.",
     concluded:
-      "Onboarding asked too much before giving anything back — and the team couldn't improve what it couldn't measure.",
+      "Onboarding asked for too much before giving anything back, and the team had no agreed way to measure progress.",
     shipped: [
       "Redesigned onboarding to surface immediate value and cut unnecessary steps",
       "Built the first product metrics framework: activation and engagement (biometric syncs, coach messages, lesson completions)",
       "Drove onboarding improvements and outreach strategies from the new metrics",
-      "Built a data-backed case for a full rebuild — secured ~$1M in engineering investment",
+      "Built a data-backed case for a full rebuild and secured ~$1M in engineering investment",
     ],
     note: "Came in with a 30-60-90 plan and one-year OKRs: define clinician value, tie engagement to hospital ROI, and fix activation.",
   },
   {
     id: "ai",
     index: "05",
-    title: "Making a product team AI-native with shared agent skills",
-    problem: "Your team uses AI, but the output is inconsistent.",
+    title: "Shared agent skills for a product and design team",
+    problem: "A product team was using AI inconsistently.",
     org: "FortyAU · product & design team",
     context: "~10-person product and design org",
     role: "AI adoption lead",
@@ -219,11 +219,11 @@ export const CASES: CaseStudy[] = [
         { label: "Claude Code", value: 5, display: "5-min review", accent: true },
       ],
     },
-    heard: "The product and design team was using AI, but inconsistently — and producing a lot of AI slop.",
+    heard: "The product and design team used AI inconsistently, and a lot of the output was low quality.",
     observed:
-      "Recurring artifacts — PRDs, Jira tickets, weekly release notes — took hours to produce and varied in quality from person to person.",
+      "PRDs, Jira tickets, and weekly release notes took hours to write and varied in quality from person to person.",
     concluded:
-      "The problem wasn't the model; it was the lack of shared, repeatable workflows the whole team could trust.",
+      "The team needed shared, repeatable workflows that everyone could use and trust.",
     shipped: [
       "Built and distributed reusable agent skills for PRDs, Jira tickets, and release notes",
       "Ran monthly AI trainings with feedback loops to improve the skills",
@@ -281,31 +281,31 @@ export const DECISIONS: Decision[] = [
 export const PRINCIPLES: { title: string; body: string; evidence: string; caseId?: string; anchor?: string }[] = [
   {
     title: "Sit with the people who do the work.",
-    body: "Requirements written far from the workflow miss the friction that matters. I go watch it.",
+    body: "I spend time with the people who use the product before writing requirements.",
     evidence: "Embedded with nurses → $5.5M account retained",
     caseId: "retention",
   },
   {
-    title: "Test the riskiest assumption before spending engineering.",
-    body: "A pilot or a pricing survey takes weeks. The wrong build takes quarters.",
+    title: "Test the riskiest assumption first.",
+    body: "Run a pilot or a survey before committing engineering time.",
     evidence: "$5M+ and a 3–6 month build avoided",
     anchor: "decisions",
   },
   {
     title: "Define the metric before the roadmap.",
-    body: "A team can't improve what it can't measure, so the metrics framework comes first.",
+    body: "Agree on how success is measured before deciding what to build.",
     evidence: "First metrics framework → NPS −30 → +40",
     caseId: "activation",
   },
   {
     title: "Meet clinicians where they already work.",
-    body: "Every extra login, tab, or step is a reason not to adopt.",
+    body: "Extra logins and steps reduce adoption.",
     evidence: "SSO inside the EHR → 2× provider adoption",
     caseId: "adoption",
   },
   {
-    title: "Make the team faster, not just yourself.",
-    body: "AI leverage compounds when it's shared, repeatable, and trusted.",
+    title: "Build tools the whole team can use.",
+    body: "Shared, repeatable AI workflows help more than one person's prompts.",
     evidence: "Shared agent skills → 3–5 hrs to 5 min, weekly",
     caseId: "ai",
   },
@@ -384,7 +384,7 @@ export const ROLES: Role[] = [
     domain: "Enterprise",
     clients: "Ball Corporation · GAP",
     summary:
-      "Enterprise digital transformation — roadmaps, vendor evaluation, and scalable solutions across financial planning and identity resolution.",
+      "Enterprise digital transformation: roadmaps, vendor evaluation, and delivery for financial planning and identity resolution.",
     wins: [
       "2,900+ hours/yr saved automating planning for a $45M budget across 30+ departments",
       "Led identity resolution platform selection, forecasting $20M revenue uplift",
@@ -438,7 +438,7 @@ export const TOOLKIT: { group: string; items: string[] }[] = [
 export const SKILLS_BUILT = [
   {
     name: "PRD writer",
-    what: "Living PRDs in one consistent structure — Proposal, Design, Requirements, Launch — ready for grooming.",
+    what: "Writes PRDs in one structure (Proposal, Design, Requirements, Launch) that is ready for grooming.",
   },
   {
     name: "Jira ticket writer",
@@ -446,7 +446,7 @@ export const SKILLS_BUILT = [
   },
   {
     name: "Release notes routine",
-    what: "Combines git history, Jira fix versions, and Confluence context into release highlights — automated in Claude Code.",
+    what: "Combines git history, Jira fix versions, and Confluence context into release highlights. Runs automatically in Claude Code.",
   },
 ];
 

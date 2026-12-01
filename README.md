@@ -6,8 +6,8 @@ An editorial, data-forward portfolio. Its signature feature is a **reading-depth
 
 | Section | What it does |
 | --- | --- |
-| Intro | Positioning, a heartbeat line drawn once, and six outcome tiles that link to the matching case study |
-| Selected work | Five case studies: what I heard, observed, concluded, and shipped, each with an outcome chart |
+| Intro | Positioning, the reading-depth control, and six outcome tiles that link to the matching case study |
+| Case studies | Five projects: problem, research, diagnosis, and what shipped, each with an outcome chart |
 | Decision log | Build, buy, rebuild, and don't-build decisions, with what each was worth |
 | AI | The Claude Code release-notes routine and the shared agent skills |
 | Experience | Career strip chart, education, and toolkit |

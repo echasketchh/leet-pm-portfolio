@@ -40,15 +40,12 @@ export function Contact() {
     <section id="contact" className="border-t border-rule bg-night text-night-text">
       <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pt-24">
         <Reveal>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-night-muted">
-            <span className="text-[#7fd3b8]">06</span> · Contact
-          </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-[2.6rem] leading-[1.03] tracking-[-0.015em] text-white sm:text-6xl">
-            Building something clinicians will actually use? Let&apos;s talk.
+          <h2 className="max-w-3xl font-serif text-[2.6rem] leading-[1.03] tracking-[-0.015em] text-white sm:text-6xl">
+            Get in touch
           </h2>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-night-text/75">
-            Currently {PROFILE.current}. Always glad to talk about senior product roles, clinical
-            workflow problems, EHR integrations, or making a product team AI-native.
+            I&apos;m currently {PROFILE.current}. I&apos;m happy to talk about senior product roles,
+            clinical workflows, EHR integrations, or AI on product teams.
           </p>
         </Reveal>
 
@@ -60,7 +57,7 @@ export function Contact() {
               aria-label={`Copy email address ${PROFILE.email}`}
             >
               <span className="min-w-0">
-                <span className="block text-[12px] text-muted">{copied === "email" ? "Copied" : "Email — click to copy"}</span>
+                <span className="block text-[12px] text-muted">{copied === "email" ? "Copied" : "Email (click to copy)"}</span>
                 <span className="block truncate text-[16px] font-medium">{PROFILE.email}</span>
               </span>
               {copied === "email" ? <Check size={18} className="shrink-0 text-accent" /> : <Copy size={18} className="shrink-0 text-muted" />}
@@ -82,11 +79,11 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 border-t border-night-rule pt-8 md:grid-cols-2">
-          <div>
-            <p className="text-[14px] font-medium text-white">Sharing this with a hiring team?</p>
+        <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-6 border-t border-night-rule pt-8 md:grid-cols-2">
+          <div className="min-w-0">
+            <p className="text-[14px] font-medium text-white">Short version</p>
             <p className="mt-1 text-[14px] leading-relaxed text-night-muted">
-              Send the 30-second version — it opens with only the headlines and outcomes.
+              This link opens the 30-second view, with headlines and results only.
             </p>
             <button
               onClick={() => copy(briefLink(), "link")}
@@ -96,7 +93,7 @@ export function Contact() {
               {copied === "link" ? "Link copied" : "Copy 30-second link"}
             </button>
           </div>
-          <details className="group">
+          <details className="group min-w-0">
             <summary className="cursor-pointer list-none text-[14px] font-medium text-white marker:hidden">
               <span className="underline decoration-night-rule underline-offset-4 group-open:decoration-white/40">
                 View this profile as a FHIR R4 Practitioner resource
@@ -110,7 +107,7 @@ export function Contact() {
 
         <footer className="mt-14 flex flex-col gap-2 border-t border-night-rule pt-6 text-[12px] text-night-muted sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}</span>
-          <span>Built with Claude Code. Every number on this page is sourced from my work history.</span>
+          <span>Built with Claude Code. Figures come from my resume.</span>
         </footer>
       </div>
     </section>

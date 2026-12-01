@@ -12,7 +12,7 @@ const CALL_STYLE: Record<Decision["call"], string> = {
 };
 
 const SUMMARY = [
-  { value: "$5M+", label: "engineering avoided by piloting first" },
+  { value: "$5M+", label: "engineering cost avoided after a third-party pilot" },
   { value: "3–6 mo", label: "build avoided with a pricing survey" },
   { value: "$20M", label: "revenue uplift forecast from a buy decision" },
 ];
@@ -23,10 +23,8 @@ export function Decisions() {
     <section id="decisions" className="border-t border-rule">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHead
-          index="02"
-          kicker="Decision log"
-          title="Some of my most valuable calls were not to build."
-          lede="Build, buy, rebuild, or walk away. The call is often worth more than the code."
+          title="Build, buy, or skip"
+          lede="Five product decisions, how I reached each one, and what it was worth."
         />
 
         <Reveal>

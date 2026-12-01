@@ -29,40 +29,25 @@ export function Reveal({
 }
 
 export function SectionHead({
-  index,
-  kicker,
   title,
   lede,
   dark = false,
 }: {
-  index: string;
-  kicker: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
   dark?: boolean;
 }) {
   return (
-    <Reveal className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:items-end md:gap-12">
-      <div>
-        <p
-          className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] ${
-            dark ? "text-night-muted" : "text-muted"
-          }`}
-        >
-          <span className={dark ? "text-[#7fd3b8]" : "text-accent"}>{index}</span>
-          <span className={`h-px w-6 ${dark ? "bg-night-rule" : "bg-rule-2"}`} />
-          {kicker}
-        </p>
-        <h2
-          className={`mt-4 font-serif text-[2.4rem] leading-[1.04] tracking-[-0.015em] sm:text-5xl ${
-            dark ? "text-white" : "text-ink"
-          }`}
-        >
-          {title}
-        </h2>
-      </div>
+    <Reveal className="max-w-3xl">
+      <h2
+        className={`font-serif text-[2.25rem] leading-[1.05] tracking-[-0.015em] sm:text-5xl ${
+          dark ? "text-white" : "text-ink"
+        }`}
+      >
+        {title}
+      </h2>
       {lede && (
-        <p className={`text-[15px] leading-relaxed sm:text-base ${dark ? "text-night-text/75" : "text-ink-2"}`}>
+        <p className={`mt-4 max-w-2xl text-[16px] leading-relaxed ${dark ? "text-night-text/75" : "text-ink-2"}`}>
           {lede}
         </p>
       )}

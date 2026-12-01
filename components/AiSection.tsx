@@ -15,17 +15,15 @@ export function AiSection() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHead
           dark
-          index="03"
-          kicker="How I work with AI"
-          title="Agent skills, not AI slop."
-          lede="I use Claude Code every day, and I build shared agent skills so the whole product team moves faster — not just me."
+          title="AI on a product team"
+          lede="I use Claude Code every day. I also built shared agent skills so the product and design team could use the same workflows."
         />
 
         {depth !== "brief" && (
           <>
             <Reveal>
               <div className="mt-12 rounded-2xl border border-night-rule bg-night-2 p-5 sm:p-8">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-night-muted">
+                <p className="text-[13px] font-medium text-night-muted">
                   Weekly release-notes routine · Claude Code
                 </p>
                 <Pipeline />

@@ -34,8 +34,13 @@ export function TopBar() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-rule bg-bg/85 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <a href="#top" className="min-w-0 shrink truncate text-[15px] font-semibold tracking-[-0.01em]">
-          {PROFILE.name}
+        <a
+          href="#top"
+          className="min-w-0 shrink whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]"
+          aria-label={`${PROFILE.name}, back to top`}
+        >
+          <span className="min-[420px]:hidden">Martin E.</span>
+          <span className="hidden min-[420px]:inline">{PROFILE.name}</span>
         </a>
 
         <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Sections">
@@ -51,7 +56,7 @@ export function TopBar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-muted md:inline">
+          <span className="hidden text-[12px] text-muted md:inline">
             Read in
           </span>
           <div className="hidden sm:block">

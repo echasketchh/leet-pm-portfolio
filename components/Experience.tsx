@@ -27,10 +27,8 @@ export function Experience() {
     <section id="experience" className="border-t border-rule bg-surface">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHead
-          index="04"
-          kicker="Experience"
-          title="Chemical engineer → consultant → FinTech PM → health tech."
-          lede="I started out finding production bottlenecks in chemical plants. Now I find them in care workflows: a login screen, an onboarding step, a nurse's inbox."
+          title="Experience"
+          lede="Chemical engineering at BASF, consulting at Accenture and Propeller, fintech at The Savings Group, and health tech since 2024."
         />
 
         {/* Strip chart */}
@@ -65,15 +63,14 @@ export function Experience() {
                       aria-label={`${r.company}, ${r.role}, ${r.start} to ${r.present ? "present" : Math.floor(r.end)}`}
                     >
                       <span
-                        className={`absolute top-0 flex h-full items-center overflow-hidden rounded-[5px] px-2.5 text-white transition-opacity ${DOMAIN[r.domain]} ${
+                        className={`absolute top-0 h-full rounded-[5px] transition-opacity ${DOMAIN[r.domain]} ${
                           on ? "opacity-100 ring-2 ring-ink ring-offset-2 ring-offset-bg" : "opacity-70 hover:opacity-100"
                         }`}
                         style={{ left: `${left}%`, width: `${width}%` }}
                       >
-                        <span className="hidden truncate text-[12px] font-semibold sm:inline">{r.company}</span>
                       </span>
                       <span
-                        className={`absolute top-0 flex h-full items-center whitespace-nowrap text-[11px] font-semibold sm:hidden ${
+                        className={`absolute top-0 flex h-full items-center whitespace-nowrap text-[11px] font-semibold sm:text-[12px] ${
                           on ? "text-ink" : "text-ink-2"
                         }`}
                         style={
@@ -125,7 +122,7 @@ export function Experience() {
           <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule lg:grid-cols-4">
             {EDUCATION.map((e) => (
               <div key={e.school} className="bg-bg p-4">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{e.school}</dt>
+                <dt className="text-[12px] text-muted">{e.school}</dt>
                 <dd className="mt-1 text-[14px] font-medium leading-snug">{e.detail}</dd>
               </div>
             ))}
@@ -135,7 +132,7 @@ export function Experience() {
         {depth === "full" && (
           <Reveal>
             <div className="mt-10">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">Toolkit</p>
+              <p className="text-[15px] font-semibold text-ink">Toolkit</p>
               <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
                 {TOOLKIT.map((t) => (
                   <div key={t.group}>
@@ -156,7 +153,7 @@ function RoleCard({ r, compact = false }: { r: Role; compact?: boolean }) {
   return (
     <div className="grid gap-5 rounded-xl border border-rule bg-bg p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted tnum">
+        <p className="text-[13px] text-muted tnum">
           {r.start} – {r.present ? "Present" : Math.floor(r.end)} · {r.domain}
         </p>
         <h3 className="mt-2 font-serif text-[1.9rem] leading-tight">{r.company}</h3>

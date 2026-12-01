@@ -18,8 +18,9 @@ export function Hero() {
               <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-rule lg:hidden">
                 <Image src="/martin-headshot.jpg" alt="" fill sizes="44px" className="object-cover" />
               </span>
-              <p className="font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-muted">
-                {PROFILE.title} <span className="text-faint">·</span> {PROFILE.location}
+              <p className="text-[14px] leading-snug text-muted">
+                {PROFILE.title} <span className="text-faint">·</span>{" "}
+                <span className="whitespace-nowrap">{PROFILE.location}</span>
               </p>
             </div>
 
@@ -30,32 +31,14 @@ export function Hero() {
               I build health tech by sitting with the people who use it.
             </h1>
 
-            {/* Signal: one heartbeat, then a flat line — drawn once. */}
-            <div className="mt-7 flex h-10 items-center" aria-hidden="true">
-              <span className="grow-x h-[1.5px] w-8 shrink-0 bg-accent sm:w-24" />
-              <svg width="96" height="40" viewBox="0 0 96 40" className="shrink-0 overflow-visible">
-                <path
-                  d="M0 20 h8 l7 -5 l7 5 h8 l4 5 l7 -29 l7 35 l5 -11 h13 l10 -6 l11 6 h9"
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  pathLength={1}
-                  className="draw"
-                />
-              </svg>
-              <span className="grow-x grow-x-late h-[1.5px] min-w-0 flex-1 bg-accent" />
-            </div>
-
             <p
-              className="rise mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-2 sm:text-lg"
+              className="rise mt-7 max-w-2xl text-[17px] leading-relaxed text-ink-2 sm:text-lg"
               style={{ animationDelay: "0.16s" }}
             >
-              {PROFILE.years} years in product across HealthTech, FinTech, and SaaS. I translate complex
-              clinical workflows into products that physicians, nurses, and care teams adopt — from a
-              0→1 telehealth platform to SMART on FHIR integrations — and I use Claude Code daily to
-              move faster with engineering, design, and GTM.
+              Product leader with {PROFILE.years} years across health tech, fintech, and SaaS.
+              Most of my recent work is with physicians, nurses, and care teams: a 0→1 telehealth
+              platform, oncology patient messaging, and a SMART on FHIR integration with an EHR. I use
+              Claude Code every day.
             </p>
 
             <div
@@ -93,7 +76,7 @@ export function Hero() {
             const inner = (
               <>
                 <span className="flex items-start justify-between gap-2">
-                  <span className="font-serif text-[2.1rem] leading-none tracking-[-0.02em] text-ink tnum sm:text-[2.6rem]">
+                  <span className="font-serif text-[1.85rem] leading-none tracking-[-0.02em] text-ink tnum min-[400px]:text-[2.1rem] sm:text-[2.6rem]">
                     {g.value}
                   </span>
                   {g.caseId && (

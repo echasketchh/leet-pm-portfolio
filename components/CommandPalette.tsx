@@ -184,7 +184,7 @@ export function CommandPalette() {
                   return (
                     <li key={item.id}>
                       {header && (
-                        <p className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{header}</p>
+                        <p className="px-3 pb-1 pt-3 text-[12px] font-medium text-muted">{header}</p>
                       )}
                       <button
                         role="option"

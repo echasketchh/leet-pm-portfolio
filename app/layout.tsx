@@ -12,7 +12,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const description =
-  "Health tech product leader. 8+ years turning clinical workflows into products clinicians adopt — $5.5M ARR retained, 220K+ patients on a 0→1 telehealth platform, 2× provider adoption via SMART on FHIR.";
+  "Product leader in health tech with 8+ years of experience. Retained a $5.5M ARR account, launched a 0→1 telehealth platform for 220K+ patients, and doubled provider adoption with SMART on FHIR single sign-on.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -20,16 +20,16 @@ export const metadata: Metadata = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"
   ),
-  title: "Martin Echavarria — Health Tech Product Leader",
+  title: "Martin Echavarria, Health Tech Product Leader",
   description,
   openGraph: {
-    title: "Martin Echavarria — Health Tech Product Leader",
+    title: "Martin Echavarria, Health Tech Product Leader",
     description,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Martin Echavarria — Health Tech Product Leader",
+    title: "Martin Echavarria, Health Tech Product Leader",
     description,
   },
 };

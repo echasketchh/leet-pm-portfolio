@@ -14,7 +14,7 @@ export function ChartView({ chart, dark = false }: { chart: Chart; dark?: boolea
 
 function Title({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <p className={`font-mono text-[10px] uppercase tracking-[0.14em] ${dark ? "text-night-muted" : "text-muted"}`}>
+    <p className={`text-[13px] font-medium ${dark ? "text-night-muted" : "text-muted"}`}>
       {children}
     </p>
   );
