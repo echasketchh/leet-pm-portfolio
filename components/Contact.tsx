@@ -5,16 +5,17 @@ import { ArrowUpRight, Check, Copy, Linkedin } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useSite } from "./SiteContext";
 import { PROFILE } from "@/lib/content";
+import { copyText } from "@/lib/copy";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const { setSourceOpen } = useSite();
 
-  const copy = () =>
-    navigator.clipboard?.writeText(PROFILE.email).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    });
+  const copy = async () => {
+    if (!(await copyText(PROFILE.email))) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
     <section id="contact" className="bg-night text-night-text">
@@ -29,7 +30,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="mt-10 grid gap-3 sm:grid-cols-3">
+          <div className="mt-10 grid gap-3 lg:grid-cols-3">
             <a
               href={PROFILE.cal}
               target="_blank"
@@ -75,7 +76,7 @@ export function Contact() {
           <span>
             © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
           </span>
-          <button onClick={() => setSourceOpen(true)} className="text-left hover:text-white sm:text-right">
+          <button onClick={() => setSourceOpen(true)} className="-my-2 py-2 text-left hover:text-white sm:text-right">
             Built with Claude Code · View source as FHIR
           </button>
         </footer>

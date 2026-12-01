@@ -81,7 +81,7 @@ export type CaseStudy = {
   role: string;
   result: { value: string; label: string };
   support: { value: string; label: string }[];
-  metrics?: Metric[]; // before/after slider
+  metrics?: Metric[]; // before/after toggle
   share?: { from: number; to: number }; // share-of-revenue bar
   research: string;
   diagnosis: string;

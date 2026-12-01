@@ -6,8 +6,9 @@ import { ArrowRight, Calendar, Code2, Copy, FileText, Linkedin, Mail, Search } f
 import { useSite } from "./SiteContext";
 import { NAV } from "./TopBar";
 import { CASES, PROFILE } from "@/lib/content";
+import { copyText } from "@/lib/copy";
 
-type Item = { id: string; group: string; label: string; hint?: string; icon: React.ReactNode; run: () => void };
+type Item = { id: string; group: string; label: string; hint?: string; keywords?: string; icon: React.ReactNode; run: () => void };
 
 export function CommandPalette() {
   const { paletteOpen, setPaletteOpen, goToCase, setSourceOpen } = useSite();
@@ -28,6 +29,7 @@ export function CommandPalette() {
         group: "Case studies",
         label: c.title,
         hint: c.org.split(" · ")[0],
+        keywords: [c.org, c.problem, c.result.label, ...c.support.map((x) => `${x.value} ${x.label}`), ...c.shipped].join(" "),
         icon: <FileText size={15} />,
         run: () => {
           close();
@@ -69,10 +71,7 @@ export function CommandPalette() {
         hint: PROFILE.email,
         icon: <Copy size={15} />,
         run: () => {
-          navigator.clipboard?.writeText(PROFILE.email).then(
-            () => setToast("Email copied"),
-            () => setToast(PROFILE.email)
-          );
+          copyText(PROFILE.email).then((ok) => setToast(ok ? "Email copied" : PROFILE.email));
           close();
         },
       },
@@ -102,7 +101,7 @@ export function CommandPalette() {
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return items;
-    return items.filter((i) => `${i.label} ${i.group} ${i.hint ?? ""}`.toLowerCase().includes(s));
+    return items.filter((i) => `${i.label} ${i.group} ${i.hint ?? ""} ${i.keywords ?? ""}`.toLowerCase().includes(s));
   }, [q, items]);
 
   useEffect(() => {

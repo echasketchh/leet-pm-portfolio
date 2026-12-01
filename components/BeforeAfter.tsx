@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import type { Metric } from "@/lib/content";
 
 /** Before | After toggle. Flips to "after" the first time it scrolls into view.
@@ -56,18 +56,15 @@ export function BeforeAfter({ metrics, onChange }: { metrics: Metric[]; onChange
             <div key={m.label}>
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-[13px] text-muted">{m.label}</span>
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={String(after)}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.18 }}
-                    className={`text-[1.6rem] font-semibold leading-none tnum ${after ? "text-ink" : "text-muted"}`}
-                  >
-                    {m.format(v)}
-                  </motion.span>
-                </AnimatePresence>
+                <motion.span
+                  key={String(after)}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className={`text-[1.6rem] font-semibold leading-none tnum ${after ? "text-ink" : "text-muted"}`}
+                >
+                  {m.format(v)}
+                </motion.span>
               </div>
               <div className="relative mt-2.5 h-2.5 overflow-hidden rounded-full bg-ink/[0.07]">
                 {m.min < 0 && <span className="absolute inset-y-0 w-px bg-ink/30" style={{ left: `${zero}%` }} />}

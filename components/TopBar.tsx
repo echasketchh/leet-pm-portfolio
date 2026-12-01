@@ -34,7 +34,7 @@ export function TopBar() {
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6">
         <a
           href="#top"
-          className="min-w-0 shrink whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]"
+          className="min-w-0 shrink whitespace-nowrap py-2 text-[15px] font-semibold tracking-[-0.01em]"
           aria-label={`${PROFILE.name}, back to top`}
         >
           <span className="min-[420px]:hidden">Martin E.</span>
