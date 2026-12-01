@@ -7,17 +7,7 @@ import { PROFILE, RECENT_WORK } from "@/lib/content";
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-14" aria-label="Introduction">
-      {/* soft color fields so the page doesn't open on a flat sheet */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent-soft blur-3xl sm:h-[680px] sm:w-[680px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-52 top-72 h-[420px] w-[420px] rounded-full bg-[#f3e3d6] opacity-70 blur-3xl"
-      />
-
+    <section id="top" className="relative pt-14" aria-label="Introduction">
       <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
           <div className="min-w-0">
@@ -67,7 +57,9 @@ export function Hero() {
           </div>
 
           <figure className="rise hidden lg:block" style={{ animationDelay: "0.2s" }}>
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-accent-soft shadow-[0_40px_80px_-40px_rgba(10,107,87,0.45)]">
+            <div className="relative">
+              <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-full w-full rounded-[20px] bg-accent" />
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-accent-soft">
               <Image
                 src="/martin-headshot.jpg"
                 alt="Martin Echavarria"
@@ -76,8 +68,9 @@ export function Hero() {
                 sizes="300px"
                 className="object-cover mix-blend-multiply"
               />
+              </div>
             </div>
-            <figcaption className="mt-3 text-[13px] text-muted">{PROFILE.location}</figcaption>
+            <figcaption className="mt-7 text-[13px] text-muted">{PROFILE.location}</figcaption>
           </figure>
         </div>
 

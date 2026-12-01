@@ -8,10 +8,6 @@ import { STORY } from "@/lib/content";
 export function Story() {
   return (
     <section id="story" className="relative overflow-hidden bg-accent-ink text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-10 h-[460px] w-[460px] rounded-full bg-[#0f8a70] opacity-40 blur-3xl"
-      />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-[14px] text-white/60">Why health tech</p>
