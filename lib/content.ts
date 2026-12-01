@@ -65,7 +65,7 @@ export const CASES: CaseStudy[] = [
       note: "Retained against a major competitor",
     },
     heard:
-      "The largest customer, 40–50% of annual revenue, was at risk of churning to a major competitor. Their nurses were frustrated with day-to-day patient messaging.",
+      "The account made up 40–50% of annual revenue, and its nurses were frustrated with day-to-day patient messaging.",
     observed:
       "I spent time with frontline nurses and nurse managers to see how they worked. The patient portal and secure messaging drove the most revenue and caused the most frustration.",
     concluded:
@@ -135,7 +135,7 @@ export const CASES: CaseStudy[] = [
         { label: "After SSO", value: 2, display: "2×", accent: true },
       ],
     },
-    heard: "Provider adoption of ProMPT, an oncology clinical decision support tool, was lagging.",
+    heard: "ProMPT is an oncology clinical decision support tool that providers opened separately from their EHR.",
     observed:
       "Provider feedback pointed to one thing: login friction. Leaving the EHR to sign into another tool was the primary adoption barrier.",
     concluded: "Adoption was blocked by access, so the fix was single sign-on from the EHR providers already used.",
@@ -166,7 +166,7 @@ export const CASES: CaseStudy[] = [
       ],
     },
     heard:
-      "Clinicians were dropping off during onboarding. The product was pre-product-market-fit, on legacy tech, with no shared definition of success.",
+      "The product was pre-product-market fit, built on legacy tech, with no shared definition of success.",
     observed:
       "Ran clinician interviews alongside Sentry drop-off analysis to find exactly where and why people left. There was no metrics framework to tell engagement from noise.",
     concluded:
