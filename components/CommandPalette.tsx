@@ -2,53 +2,55 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Copy, FileText, Linkedin, Mail, Search, Stethoscope } from "lucide-react";
-import { usePortfolio } from "./PortfolioContext";
+import { ArrowRight, Copy, FileText, Gauge, Linkedin, Mail, Search } from "lucide-react";
+import { DEPTHS, useSite } from "./SiteContext";
 import { NAV } from "./TopBar";
 import { CASES, PROFILE } from "@/lib/content";
 
-type Item = {
-  id: string;
-  group: string;
-  label: string;
-  hint?: string;
-  icon: React.ReactNode;
-  run: () => void;
-};
+type Item = { id: string; group: string; label: string; hint?: string; icon: React.ReactNode; run: () => void };
 
 export function CommandPalette() {
-  const { paletteOpen, setPaletteOpen, openCase } = usePortfolio();
+  const { paletteOpen, setPaletteOpen, goToCase, setDepth } = useSite();
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
 
-  const close = () => setPaletteOpen(false);
-  const go = (id: string) => {
-    close();
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
-  };
-
-  const items: Item[] = useMemo(
-    () => [
+  const items: Item[] = useMemo(() => {
+    const close = () => setPaletteOpen(false);
+    const go = (id: string) => {
+      close();
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 30);
+    };
+    return [
       ...CASES.map((c) => ({
         id: `case-${c.id}`,
-        group: "Open a case",
+        group: "Case studies",
         label: c.title,
-        hint: c.code,
-        icon: <Stethoscope size={15} />,
+        hint: c.org.split(" · ")[0],
+        icon: <FileText size={15} />,
         run: () => {
           close();
-          openCase(c.id);
+          goToCase(c.id);
         },
       })),
       ...NAV.map((n) => ({
         id: `nav-${n.id}`,
-        group: "Go to",
+        group: "Sections",
         label: n.label,
         icon: <ArrowRight size={15} />,
         run: () => go(n.id),
+      })),
+      ...DEPTHS.map((d) => ({
+        id: `depth-${d.id}`,
+        group: "Reading depth",
+        label: `Read in ${d.label}`,
+        hint: d.hint,
+        icon: <Gauge size={15} />,
+        run: () => {
+          setDepth(d.id);
+          close();
+        },
       })),
       {
         id: "copy-email",
@@ -84,17 +86,8 @@ export function CommandPalette() {
           close();
         },
       },
-      {
-        id: "fhir",
-        group: "Fun",
-        label: "View me as a FHIR Practitioner resource",
-        icon: <FileText size={15} />,
-        run: () => go("fhir"),
-      },
-    ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [openCase]
-  );
+    ];
+  }, [goToCase, setDepth, setPaletteOpen]);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -103,14 +96,15 @@ export function CommandPalette() {
   }, [q, items]);
 
   useEffect(() => {
-    if (paletteOpen) {
-      setQ("");
-      setIdx(0);
-      setTimeout(() => inputRef.current?.focus(), 30);
-    }
+    if (!paletteOpen) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 40);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      clearTimeout(t);
+      document.body.style.overflow = prev;
+    };
   }, [paletteOpen]);
-
-  useEffect(() => setIdx(0), [q]);
 
   useEffect(() => {
     if (!toast) return;
@@ -118,14 +112,8 @@ export function CommandPalette() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  useEffect(() => {
-    listRef.current
-      ?.querySelector<HTMLElement>(`[data-idx="${idx}"]`)
-      ?.scrollIntoView({ block: "nearest" });
-  }, [idx]);
-
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") close();
+    if (e.key === "Escape") setPaletteOpen(false);
     else if (e.key === "ArrowDown") {
       e.preventDefault();
       setIdx((i) => Math.min(filtered.length - 1, i + 1));
@@ -142,72 +130,74 @@ export function CommandPalette() {
 
   return (
     <>
-      <AnimatePresence>
+      <AnimatePresence
+        onExitComplete={() => {
+          setQ("");
+          setIdx(0);
+        }}
+      >
         {paletteOpen && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-3 pt-[12vh] backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-start justify-center bg-ink/30 px-3 pt-16 backdrop-blur-sm sm:pt-[14vh]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={close}
+            onClick={() => setPaletteOpen(false)}
           >
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label="Orders"
+              aria-label="Search"
               onClick={(e) => e.stopPropagation()}
               onKeyDown={onKeyDown}
-              initial={{ y: -12, scale: 0.98, opacity: 0 }}
-              animate={{ y: 0, scale: 1, opacity: 1 }}
-              exit={{ y: -8, scale: 0.98, opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className="on-dark w-full max-w-xl overflow-hidden rounded-2xl border border-mon-line bg-mon-bg text-mon-text shadow-2xl"
+              initial={{ y: -8, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -6, opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="w-full max-w-xl overflow-hidden rounded-2xl border border-rule bg-surface shadow-[0_30px_80px_-20px_rgba(15,20,18,0.35)]"
             >
-              <div className="flex items-center gap-3 border-b border-mon-line px-4">
-                <Search size={16} className="text-sig-green" />
+              <div className="flex items-center gap-3 border-b border-rule px-4">
+                <Search size={17} className="shrink-0 text-muted" />
                 <input
                   ref={inputRef}
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  placeholder="Place an order… (try “FHIR” or “churn”)"
-                  className="h-14 w-full bg-transparent text-[15px] text-mon-text placeholder:text-mon-dim focus:outline-none"
-                  aria-label="Search orders"
+                  onChange={(e) => {
+                    setQ(e.target.value);
+                    setIdx(0);
+                  }}
+                  placeholder="Search case studies, sections…"
+                  className="h-14 min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-faint focus:outline-none"
+                  aria-label="Search"
                 />
-                <kbd className="hidden sm:inline rounded border border-mon-line px-1.5 py-0.5 font-mono text-[10px] text-mon-dim">
+                <button
+                  onClick={() => setPaletteOpen(false)}
+                  className="shrink-0 rounded-md border border-rule px-1.5 py-0.5 font-mono text-[10px] text-muted"
+                >
                   ESC
-                </kbd>
+                </button>
               </div>
-              <ul ref={listRef} className="max-h-[55vh] overflow-y-auto p-2" role="listbox">
-                {filtered.length === 0 && (
-                  <li className="px-3 py-6 text-center text-sm text-mon-dim">No matching orders.</li>
-                )}
+              <ul className="max-h-[60vh] overflow-y-auto overscroll-contain p-2" role="listbox">
+                {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">No results.</li>}
                 {filtered.map((item, i) => {
                   const header = item.group !== lastGroup ? item.group : null;
                   lastGroup = item.group;
                   return (
                     <li key={item.id}>
                       {header && (
-                        <p className="px-3 pt-3 pb-1 font-mono text-[10px] tracking-[0.14em] uppercase text-mon-dim">
-                          {header}
-                        </p>
+                        <p className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{header}</p>
                       )}
                       <button
-                        data-idx={i}
                         role="option"
                         aria-selected={i === idx}
                         onMouseMove={() => setIdx(i)}
                         onClick={item.run}
-                        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                          i === idx ? "bg-sig-green/10 text-white" : "text-mon-text/80"
+                        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[14px] transition-colors ${
+                          i === idx ? "bg-ink/[0.05] text-ink" : "text-ink-2"
                         }`}
                       >
-                        <span className={i === idx ? "text-sig-green" : "text-mon-dim"}>{item.icon}</span>
-                        <span className="flex-1 truncate">{item.label}</span>
-                        {item.hint && (
-                          <span className="hidden sm:inline font-mono text-[10px] text-mon-dim">
-                            {item.hint}
-                          </span>
-                        )}
+                        <span className={i === idx ? "text-accent" : "text-faint"}>{item.icon}</span>
+                        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                        {item.hint && <span className="hidden shrink-0 text-[12px] text-muted sm:inline">{item.hint}</span>}
                       </button>
                     </li>
                   );
@@ -220,10 +210,10 @@ export function CommandPalette() {
       <AnimatePresence>
         {toast && (
           <motion.div
-            initial={{ y: 20, opacity: 0 }}
+            initial={{ y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 20, opacity: 0 }}
-            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-ink px-4 py-2 font-mono text-xs text-white shadow-lg"
+            exit={{ y: 16, opacity: 0 }}
+            className="fixed inset-x-0 bottom-6 z-50 mx-auto w-fit rounded-full bg-ink px-4 py-2 text-[13px] text-white shadow-lg"
             role="status"
           >
             {toast}

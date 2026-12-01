@@ -1,19 +1,19 @@
-import { PortfolioProvider } from "@/components/PortfolioContext";
+import { SiteProvider } from "@/components/SiteContext";
 import { TopBar } from "@/components/TopBar";
 import { Hero } from "@/components/Hero";
-import { Triage } from "@/components/Triage";
-import { Cases } from "@/components/Cases";
+import { Work } from "@/components/Work";
 import { Decisions } from "@/components/Decisions";
-import { AiLab } from "@/components/AiLab";
-import { History } from "@/components/History";
-import { Discharge } from "@/components/Discharge";
+import { AiSection } from "@/components/AiSection";
+import { Experience } from "@/components/Experience";
+import { Principles } from "@/components/Principles";
+import { Contact } from "@/components/Contact";
 import { CommandPalette } from "@/components/CommandPalette";
 
 export default function Home() {
   return (
-    <PortfolioProvider>
+    <SiteProvider>
       <a
-        href="#cases"
+        href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-16 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
       >
         Skip to case studies
@@ -21,14 +21,14 @@ export default function Home() {
       <TopBar />
       <main>
         <Hero />
-        <Triage />
-        <Cases />
+        <Work />
         <Decisions />
-        <AiLab />
-        <History />
-        <Discharge />
+        <AiSection />
+        <Experience />
+        <Principles />
+        <Contact />
       </main>
       <CommandPalette />
-    </PortfolioProvider>
+    </SiteProvider>
   );
 }

@@ -1,37 +1,24 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { Command } from "lucide-react";
-import { usePortfolio } from "./PortfolioContext";
+import { useEffect } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { Search } from "lucide-react";
+import { useSite } from "./SiteContext";
+import { DepthControl } from "./DepthControl";
 import { PROFILE } from "@/lib/content";
 
 export const NAV = [
-  { id: "triage", label: "Triage" },
-  { id: "cases", label: "Cases" },
-  { id: "calls", label: "Judgment" },
+  { id: "work", label: "Work" },
+  { id: "decisions", label: "Decisions" },
   { id: "ai", label: "AI" },
-  { id: "history", label: "History" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
 export function TopBar() {
-  const { setPaletteOpen } = usePortfolio();
-  const [active, setActive] = useState<string>("");
-
-  useEffect(() => {
-    const els = NAV.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+  const { setPaletteOpen } = useSite();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -45,45 +32,48 @@ export function TopBar() {
   }, [setPaletteOpen]);
 
   return (
-    <header className="on-dark fixed inset-x-0 top-0 z-40 border-b border-mon-line bg-mon-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[52px] max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label="Back to top">
-          <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full ring-1 ring-sig-green/40">
-            <Image src="/martin-headshot.jpg" alt="" fill sizes="28px" className="object-cover" />
-          </span>
-          <span className="truncate font-mono text-[11px] font-semibold tracking-[0.12em] text-mon-text">
-            {PROFILE.lastFirst}
-          </span>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-rule bg-bg/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
+        <a href="#top" className="min-w-0 shrink truncate text-[15px] font-semibold tracking-[-0.01em]">
+          {PROFILE.name}
         </a>
 
-        <span className="hidden md:inline-flex items-center gap-2 rounded-full border border-mon-line px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase text-mon-dim">
-          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-sig-green" />
-          Accepting consults
-        </span>
-
-        <nav className="ml-auto hidden lg:flex items-center gap-1" aria-label="Sections">
+        <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Sections">
           {NAV.map((n) => (
             <a
               key={n.id}
               href={`#${n.id}`}
-              className={`rounded-md px-2.5 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase transition ${
-                active === n.id ? "bg-sig-green/10 text-sig-green" : "text-mon-dim hover:text-mon-text"
-              }`}
+              className="rounded-md px-2.5 py-1.5 text-[13px] text-ink-2 transition-colors hover:text-ink"
             >
               {n.label}
             </a>
           ))}
         </nav>
 
-        <button
-          onClick={() => setPaletteOpen(true)}
-          className="ml-auto lg:ml-2 inline-flex shrink-0 items-center gap-2 rounded-md border border-mon-line bg-mon-panel px-2.5 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase text-mon-text transition hover:border-sig-green/50"
-          aria-label="Open orders menu"
-        >
-          <Command size={13} />
-          <span>Orders</span>
-        </button>
+        <div className="ml-auto flex items-center gap-2">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-muted md:inline">
+            Read in
+          </span>
+          <div className="hidden sm:block">
+            <DepthControl id="bar" size="sm" />
+          </div>
+          <div className="sm:hidden">
+            <DepthControl id="bar-m" size="sm" />
+          </div>
+          <button
+            onClick={() => setPaletteOpen(true)}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink"
+            aria-label="Search the site"
+          >
+            <Search size={16} />
+          </button>
+        </div>
       </div>
+      <motion.div
+        className="absolute bottom-[-1px] left-0 h-px w-full origin-left bg-accent"
+        style={{ scaleX: progress }}
+        aria-hidden="true"
+      />
     </header>
   );
 }
