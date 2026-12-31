@@ -38,8 +38,9 @@ export function Hero() {
               className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
               style={{ animationDelay: "0.16s" }}
             >
-              I diagnose churn, adoption, and activation problems in health tech, then ship the fix. I&apos;ve raised
-              activation from 40% to 70% and retained an account worth nearly half of a company&apos;s revenue.
+              I lead cross-functional health tech teams to find the most efficient fix and ship it, contributing
+              hands-on across product, design, and engineering. That&apos;s taken activation from 40% to 70% and retained an
+              account worth nearly half of a company&apos;s revenue.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
