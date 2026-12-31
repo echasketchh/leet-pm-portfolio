@@ -38,8 +38,8 @@ export function Hero() {
               className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
               style={{ animationDelay: "0.16s" }}
             >
-              8+ years in product. I turn clinical workflows into software care teams adopt, and I run my
-              product process on Claude Code.
+              In 8+ years in product, I&apos;ve saved a $5.5M customer account, launched a primary care platform serving
+              220K+ patients, and doubled provider adoption of a cancer care tool.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
