@@ -38,9 +38,12 @@ export function Hero() {
               className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
               style={{ animationDelay: "0.16s" }}
             >
-              I lead cross-functional health tech teams to find the most efficient fix and ship it, contributing
-              hands-on across product, design, and engineering. That&apos;s taken activation from 40% to 70% and retained an
-              account worth nearly half of a company&apos;s revenue.
+              <strong className="font-semibold text-ink">
+                I fix churn, low adoption, and stalled activation in health tech.
+              </strong>{" "}
+              I lead cross-functional teams to the smallest change that moves the metric, and stay hands-on across
+              product, design, and engineering until it ships. One product went from 40% to 70% activation. One company
+              kept an account worth nearly half its revenue.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
