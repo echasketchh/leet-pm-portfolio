@@ -1,39 +1,43 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Calendar, Code2, Copy, FileText, Linkedin, Mail, Search } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { NAV } from "./TopBar";
 import { CASES, PROFILE } from "@/lib/content";
+import { caseUrl } from "@/lib/site";
 import { copyText } from "@/lib/copy";
 
 type Item = { id: string; group: string; label: string; hint?: string; keywords?: string; icon: React.ReactNode; run: () => void };
 
 export function CommandPalette() {
-  const { paletteOpen, setPaletteOpen, goToCase, setSourceOpen } = useSite();
+  const { paletteOpen, setPaletteOpen, goToSection, setSourceOpen } = useSite();
+  const router = useRouter();
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   const items: Item[] = useMemo(() => {
     const close = () => setPaletteOpen(false);
     const go = (id: string) => {
       close();
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 30);
+      setTimeout(() => goToSection(id), 30);
     };
     return [
       ...CASES.map((c) => ({
         id: `case-${c.id}`,
         group: "Case studies",
         label: c.title,
-        hint: c.org.split(" · ")[0],
+        hint: c.org,
         keywords: [c.org, c.problem, c.result.label, ...c.support.map((x) => `${x.value} ${x.label}`), ...c.shipped].join(" "),
         icon: <FileText size={15} />,
         run: () => {
           close();
-          goToCase(c.id);
+          router.push(caseUrl(c.slug));
         },
       })),
       ...NAV.map((n) => ({
@@ -96,7 +100,7 @@ export function CommandPalette() {
         },
       },
     ];
-  }, [goToCase, setSourceOpen, setPaletteOpen]);
+  }, [goToSection, router, setSourceOpen, setPaletteOpen]);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -107,11 +111,13 @@ export function CommandPalette() {
   useEffect(() => {
     if (!paletteOpen) return;
     const t = setTimeout(() => inputRef.current?.focus(), 40);
+    const opener = document.activeElement as HTMLElement | null;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       clearTimeout(t);
       document.body.style.overflow = prev;
+      opener?.focus?.({ preventScroll: true });
     };
   }, [paletteOpen]);
 
@@ -121,11 +127,20 @@ export function CommandPalette() {
     return () => clearTimeout(t);
   }, [toast]);
 
+  useEffect(() => {
+    if (paletteOpen) document.getElementById(`opt-${filtered[idx]?.id}`)?.scrollIntoView({ block: "nearest" });
+  }, [paletteOpen, idx, filtered]);
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") setPaletteOpen(false);
+    else if (e.key === "Tab") {
+      // keep focus inside the dialog: input <-> close button
+      e.preventDefault();
+      (e.target === inputRef.current ? closeRef.current : inputRef.current)?.focus();
+    } else if (e.target !== inputRef.current) return;
     else if (e.key === "ArrowDown") {
       e.preventDefault();
-      setIdx((i) => Math.min(filtered.length - 1, i + 1));
+      setIdx((i) => Math.max(0, Math.min(filtered.length - 1, i + 1)));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setIdx((i) => Math.max(0, i - 1));
@@ -177,26 +192,42 @@ export function CommandPalette() {
                   placeholder="Search case studies, sections…"
                   className="h-14 min-w-0 flex-1 bg-transparent text-[16px] text-ink placeholder:text-faint focus:outline-none"
                   aria-label="Search"
+                  role="combobox"
+                  aria-expanded="true"
+                  aria-controls="palette-results"
+                  aria-autocomplete="list"
+                  aria-activedescendant={filtered[idx] ? `opt-${filtered[idx].id}` : undefined}
                 />
                 <button
+                  ref={closeRef}
                   onClick={() => setPaletteOpen(false)}
-                  className="shrink-0 rounded-md border border-rule px-1.5 py-0.5 font-mono text-[10px] text-muted"
+                  aria-label="ESC, close search"
+                  className="shrink-0 rounded-md border border-rule px-1.5 py-0.5 font-mono text-[11px] text-muted"
                 >
                   ESC
                 </button>
               </div>
-              <ul className="max-h-[60vh] overflow-y-auto overscroll-contain p-2" role="listbox">
-                {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">No results.</li>}
+              <p role="status" className={filtered.length ? "sr-only" : "px-3 py-6 text-center text-sm text-muted"}>
+                {filtered.length ? `${filtered.length} results` : "No results."}
+              </p>
+              <ul
+                className="max-h-[60vh] overflow-y-auto overscroll-contain p-2"
+                role="listbox"
+                id="palette-results"
+                aria-label="Results"
+              >
                 {filtered.map((item, i) => {
                   const header = item.group !== lastGroup ? item.group : null;
                   lastGroup = item.group;
                   return (
-                    <li key={item.id}>
+                    <li key={item.id} role="presentation">
                       {header && (
-                        <p className="px-3 pb-1 pt-3 text-[12px] font-medium text-muted">{header}</p>
+                        <p aria-hidden="true" className="px-3 pb-1 pt-3 text-[12px] font-medium text-muted">{header}</p>
                       )}
                       <button
                         role="option"
+                        id={`opt-${item.id}`}
+                        tabIndex={-1}
                         aria-selected={i === idx}
                         onMouseMove={() => setIdx(i)}
                         onClick={item.run}

@@ -1,5 +1,6 @@
 // Every fact on this site comes from Martin's resumes (2024–2026), his notes,
 // or things he told us directly. Do not add invented metrics or details.
+// Never name a company that was a client through FortyAU; say what kind of company or product it is.
 
 export const PROFILE = {
   name: "Martin Echavarria",
@@ -19,6 +20,14 @@ export const HEADLINES = [
   "Now I put decision support inside the EHR.",
   "Now I help clinicians beat burnout.",
   "Now I help care teams answer patients faster.",
+];
+
+// Hero intro, written as a patient chart. $15M+ is the sum of the revenue, retained-revenue,
+// and savings results on Martin's resume; he confirmed the figure.
+export const CHART = [
+  { label: "Symptoms", text: "Churn. Low adoption. Stalled activation." },
+  { label: "Treatment", text: "I find the root cause, design the fix, and help build it." },
+  { label: "Outcome", text: "Products clinicians use, customers who stay, and $15M+ in revenue and savings." },
 ];
 
 export type PathStep = {
@@ -75,10 +84,13 @@ export type Metric = {
 
 export type CaseStudy = {
   id: string;
+  slug: string; // page URL: /work/<slug>. Changing one breaks shared links.
+  seo: { title: string; description: string }; // search result and share card
   title: string;
   problem: string;
-  org: string;
+  org: string; // where Martin worked, not the client
   role: string;
+  team?: string;
   result: { value: string; label: string };
   support: { value: string; label: string }[];
   metrics?: Metric[]; // before/after toggle
@@ -93,9 +105,15 @@ const pct = (v: number) => `${Math.round(v)}%`;
 export const CASES: CaseStudy[] = [
   {
     id: "retention",
-    title: "Kept the largest customer from leaving",
-    problem: "An oncology platform's largest customer was evaluating a competitor.",
-    org: "Navigating Care · via FortyAU",
+    slug: "retaining-oncology-customer",
+    seo: {
+      title: "Retaining a $5.5M Customer for an Oncology Platform",
+      description:
+        "An oncology care management platform's largest customer was weighing a competitor. Fixing secure messaging for its nurses kept $5.5M in annual revenue.",
+    },
+    title: "Kept an oncology platform's largest customer from leaving",
+    problem: "Cancer care teams use this platform to message, triage, and monitor patients between visits. Its largest customer was evaluating a competitor.",
+    org: "FortyAU",
     role: "Senior PM",
     result: { value: "$5.5M", label: "ARR retained" },
     support: [
@@ -105,7 +123,7 @@ export const CASES: CaseStudy[] = [
     share: { from: 40, to: 50 },
     research:
       "Worked alongside frontline nurses and nurse managers. Secure messaging drove the most revenue and caused the most frustration.",
-    diagnosis: "The churn risk lived in the nurses' inbox, so the fixes went there.",
+    diagnosis: "Nurses' frustration with secure messaging was putting the account at risk, so the fixes went there.",
     shipped: [
       "Batch attachments for bulk patient messaging",
       "Provider reassignment",
@@ -115,10 +133,17 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: "telehealth",
+    slug: "text-first-primary-care-platform",
+    seo: {
+      title: "Launching a 0→1 Text-First Primary Care Platform",
+      description:
+        "How a team of about 10 replaced disconnected tools with one secure virtual care platform in 12 months, serving 220K+ patients with ~30% faster responses.",
+    },
     title: "Launched a 0→1 text-first primary care platform",
-    problem: "A care team was delivering primary care over text across disconnected third-party tools.",
-    org: "One to One Health · via FortyAU",
-    role: "Senior PM, team of ~10",
+    problem: "An employer-sponsored primary care company was treating patients over text, using third-party tools that didn't connect.",
+    org: "FortyAU",
+    role: "Senior PM",
+    team: "team of ~10",
     result: { value: "220K+", label: "patients served" },
     support: [
       { value: "12 mo", label: "zero to launch" },
@@ -145,13 +170,19 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: "adoption",
-    title: "Doubled provider adoption with single sign-on",
-    problem: "Providers weren't using an oncology clinical decision support tool.",
-    org: "ProMPT · Navigating Care · via FortyAU",
+    slug: "smart-on-fhir-sso-provider-adoption",
+    seo: {
+      title: "Doubling Provider Adoption with SMART on FHIR SSO",
+      description:
+        "Oncology providers had to leave the EHR and log in again to use a clinical decision support tool. A SMART on FHIR launch from the EHR doubled adoption.",
+    },
+    title: "Doubled provider adoption by removing a second login",
+    problem: "Oncology providers weren't using a clinical decision support tool built to show genomic test results and targeted therapy options at the point of care.",
+    org: "FortyAU",
     role: "Senior PM",
     result: { value: "2×", label: "provider adoption" },
     support: [
-      { value: "SMART on FHIR", label: "SSO into OncoEMR" },
+      { value: "SMART on FHIR", label: "launch from the EHR" },
       { value: "2", label: "engineering teams aligned" },
     ],
     metrics: [
@@ -167,14 +198,20 @@ export const CASES: CaseStudy[] = [
     research: "Provider feedback pointed to one barrier: leaving the EHR to log in to another tool.",
     diagnosis: "An access problem, not a value problem.",
     shipped: [
-      "SMART on FHIR single sign-on from OncoEMR",
-      "Delivery across Navigating Care and Flatiron engineering",
+      "SMART on FHIR launch from the EHR, with single sign-on",
+      "Joint delivery with the EHR vendor's engineering team",
     ],
   },
   {
     id: "activation",
+    slug: "clinician-app-activation",
+    seo: {
+      title: "Raising Clinician App Activation from 40% to 70%",
+      description:
+        "How clinician interviews and drop-off analysis reshaped onboarding for a clinician coaching app, raising activation from 40% to 70% and NPS from −30 to +40.",
+    },
     title: "Raised activation from 40% to 70% before product-market fit",
-    problem: "Clinicians signed up for a burnout app, then dropped off during onboarding.",
+    problem: "Clinicians signed up for a coaching app that helps them manage stress and burnout, then dropped off during onboarding.",
     org: "Arena Labs",
     role: "Head of Product (Fractional)",
     result: { value: "70%", label: "activation, from 40%" },

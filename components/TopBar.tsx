@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Code2, Search } from "lucide-react";
 import { useSite } from "./SiteContext";
@@ -15,6 +16,8 @@ export const NAV = [
 
 export function TopBar() {
   const { setPaletteOpen, setSourceOpen } = useSite();
+  // Section links are plain fragments on the home page (keeps any ?utm query without a reload).
+  const home = usePathname() === "/";
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
@@ -33,19 +36,19 @@ export function TopBar() {
     <header className="fixed inset-x-0 top-0 z-40 border-b border-rule bg-bg/85 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6">
         <a
-          href="#top"
+          href={home ? "#top" : "/"}
           className="min-w-0 shrink whitespace-nowrap py-2 text-[15px] font-semibold tracking-[-0.01em]"
-          aria-label={`${PROFILE.name}, back to top`}
         >
           <span className="min-[420px]:hidden">Martin E.</span>
           <span className="hidden min-[420px]:inline">{PROFILE.name}</span>
+          <span className="sr-only">, {home ? "back to top" : "home"}</span>
         </a>
 
         <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Sections">
           {NAV.map((n) => (
             <a
               key={n.id}
-              href={`#${n.id}`}
+              href={`${home ? "" : "/"}#${n.id}`}
               className="rounded-md px-2.5 py-1.5 text-[13px] text-ink-2 transition-colors hover:text-ink"
             >
               {n.label}
@@ -57,14 +60,14 @@ export function TopBar() {
           <button
             onClick={() => setSourceOpen(true)}
             className="hidden h-8 items-center gap-1.5 rounded-full px-3 text-[13px] text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink sm:flex"
-            aria-label="View this page as FHIR source"
+            aria-label="View source of this page as FHIR"
           >
             <Code2 size={15} /> View source
           </button>
           <button
             onClick={() => setSourceOpen(true)}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink sm:hidden"
-            aria-label="View this page as FHIR source"
+            aria-label="View source of this page as FHIR"
           >
             <Code2 size={16} />
           </button>

@@ -6,7 +6,7 @@ import { ArrowUpRight, Heart } from "lucide-react";
 import { Ekg } from "./Ekg";
 import { Typewriter } from "./Typewriter";
 import { useSite } from "./SiteContext";
-import { HEADLINES, PROFILE } from "@/lib/content";
+import { CHART, HEADLINES, PROFILE } from "@/lib/content";
 
 const REST = 64;
 
@@ -16,11 +16,13 @@ export function Hero() {
       <div className="mx-auto max-w-5xl px-4 pb-14 pt-14 sm:px-6 sm:pb-20 sm:pt-24">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-16">
           <div className="min-w-0">
-            <p className="rise flex items-center gap-3 text-[14px] text-muted">
+            <p className="rise flex items-center gap-3 text-[16px] text-ink-2 sm:text-[18px]">
               <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-accent-soft lg:hidden">
                 <Image src="/martin-headshot.jpg" alt="" fill sizes="36px" className="object-cover mix-blend-multiply" />
               </span>
-              {PROFILE.name} · Product leader, health tech
+              <span>
+                <strong className="font-semibold text-ink">{PROFILE.name}</strong> · Health tech product leader
+              </span>
             </p>
 
             <h1
@@ -32,13 +34,23 @@ export function Hero() {
               <Typewriter lines={HEADLINES} className="text-accent" />
             </h1>
 
-            <p
-              className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
+            <dl
+              className="rise mt-7 max-w-xl divide-y divide-rule-2 border-y border-rule-2"
               style={{ animationDelay: "0.16s" }}
             >
-              8+ years in product. I turn clinical workflows into software care teams adopt, and I run my
-              product process on Claude Code.
-            </p>
+              {CHART.map((row, i) => (
+                <div key={row.label} className="grid gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[104px_minmax(0,1fr)]">
+                  <dt className="text-[14px] font-medium leading-relaxed text-accent sm:leading-[1.75]">{row.label}</dt>
+                  <dd
+                    className={`text-[17px] leading-relaxed ${
+                      i === CHART.length - 1 ? "font-semibold text-ink" : "text-ink-2"
+                    }`}
+                  >
+                    {row.text}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
               <a
@@ -131,6 +143,7 @@ function HeartMonitor() {
     <div
       className="rise mt-14 flex items-stretch overflow-hidden rounded-2xl border border-rule bg-surface"
       style={{ animationDelay: "0.32s" }}
+      role="group"
       aria-label="Your heart rate, estimated from how fast you scroll"
     >
       <Ekg
@@ -139,8 +152,8 @@ function HeartMonitor() {
         color="#0a6b57"
         className="h-[84px] min-w-0 flex-1 sm:h-[104px]"
       />
-      <div className="flex w-[118px] shrink-0 flex-col justify-center border-l border-rule px-4 sm:w-[150px]">
-        <span className="flex items-center gap-1.5 text-[12px] text-muted">
+      <div className="flex w-[130px] shrink-0 flex-col justify-center border-l border-rule px-3.5 py-3 sm:w-[150px] sm:px-4">
+        <span className="flex items-center gap-1.5 whitespace-nowrap text-[12px] text-muted">
           <span ref={heartRef} className="inline-flex text-accent">
             <Heart size={11} fill="currentColor" />
           </span>
