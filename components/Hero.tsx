@@ -6,7 +6,7 @@ import { ArrowUpRight, Heart } from "lucide-react";
 import { Ekg } from "./Ekg";
 import { Typewriter } from "./Typewriter";
 import { useSite } from "./SiteContext";
-import { HEADLINES, PROFILE } from "@/lib/content";
+import { CHART, HEADLINES, PROFILE } from "@/lib/content";
 
 const REST = 64;
 
@@ -34,17 +34,23 @@ export function Hero() {
               <Typewriter lines={HEADLINES} className="text-accent" />
             </h1>
 
-            <p
-              className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
+            <dl
+              className="rise mt-7 max-w-xl divide-y divide-rule-2 border-y border-rule-2"
               style={{ animationDelay: "0.16s" }}
             >
-              <strong className="font-semibold text-ink">
-                I fix churn, low adoption, and stalled activation in health tech.
-              </strong>{" "}
-              I lead cross-functional teams to the smallest change that moves the metric, and stay hands-on across
-              product, design, and engineering until it ships. One product went from 40% to 70% activation. One company
-              kept an account worth nearly half its revenue.
-            </p>
+              {CHART.map((row, i) => (
+                <div key={row.label} className="grid gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[104px_minmax(0,1fr)]">
+                  <dt className="text-[14px] font-medium leading-relaxed text-accent sm:leading-[1.75]">{row.label}</dt>
+                  <dd
+                    className={`text-[17px] leading-relaxed ${
+                      i === CHART.length - 1 ? "font-semibold text-ink" : "text-ink-2"
+                    }`}
+                  >
+                    {row.text}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
               <a

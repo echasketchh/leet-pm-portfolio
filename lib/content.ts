@@ -22,6 +22,14 @@ export const HEADLINES = [
   "Now I help care teams answer patients faster.",
 ];
 
+// Hero intro, written as a patient chart. $15M+ is the sum of the revenue, retained-revenue,
+// and savings results on Martin's resume; he confirmed the figure.
+export const CHART = [
+  { label: "Symptoms", text: "Churn. Low adoption. Stalled activation." },
+  { label: "Treatment", text: "I find the root cause, design the fix, and help build it." },
+  { label: "Outcome", text: "Products clinicians use, customers who stay, and $15M+ to show for it." },
+];
+
 export type PathStep = {
   years?: string;
   title: string;
