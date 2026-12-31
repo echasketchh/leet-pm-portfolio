@@ -27,7 +27,7 @@ export const HEADLINES = [
 export const CHART = [
   { label: "Symptoms", text: "Churn. Low adoption. Stalled activation." },
   { label: "Treatment", text: "I find the root cause, design the fix, and help build it." },
-  { label: "Outcome", text: "Products clinicians use, customers who stay, and $15M+ to show for it." },
+  { label: "Outcome", text: "Products clinicians use, customers who stay, and $15M+ in revenue and savings." },
 ];
 
 export type PathStep = {
