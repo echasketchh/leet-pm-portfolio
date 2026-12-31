@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 
 type Ctx = {
@@ -8,7 +9,8 @@ type Ctx = {
   setPaletteOpen: (open: boolean) => void;
   sourceOpen: boolean;
   setSourceOpen: (open: boolean) => void;
-  goToCase: (id: string) => void;
+  /** Scroll to a section of this page, or open it on the home page. */
+  goToSection: (id: string) => void;
   /** Spike the hero heart monitor (results "have a pulse"). */
   pulse: () => void;
   /** Read by the heart monitor each frame. */
@@ -21,18 +23,24 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const boostRef = useRef(0);
+  const router = useRouter();
 
   const pulse = useCallback(() => {
     boostRef.current = Math.min(70, boostRef.current + 28);
   }, []);
 
-  const goToCase = useCallback((id: string) => {
-    document.getElementById(`case-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
+  const goToSection = useCallback(
+    (id: string) => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      else router.push(`/#${id}`);
+    },
+    [router]
+  );
 
   const value = useMemo(
-    () => ({ paletteOpen, setPaletteOpen, sourceOpen, setSourceOpen, goToCase, pulse, boostRef }),
-    [paletteOpen, sourceOpen, goToCase, pulse]
+    () => ({ paletteOpen, setPaletteOpen, sourceOpen, setSourceOpen, goToSection, pulse, boostRef }),
+    [paletteOpen, sourceOpen, goToSection, pulse]
   );
 
   return (

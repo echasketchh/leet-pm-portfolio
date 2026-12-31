@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Reveal } from "./Reveal";
-import { BeforeAfter, ShareBar } from "./BeforeAfter";
+import { CaseMetrics } from "./CaseMetrics";
+import { CaseStats, ShippedList } from "./CaseParts";
 import { CASES, DIDNT_BUILD, type CaseStudy } from "@/lib/content";
+import { caseUrl } from "@/lib/site";
 
 export function Work() {
   return (
@@ -45,7 +47,9 @@ function Case({ c }: { c: CaseStudy }) {
               {c.org} · {c.role}
             </p>
             <h3 className="mt-2 font-serif text-[1.85rem] leading-[1.1] tracking-[-0.01em] sm:text-[2.2rem]">
-              {c.title}
+              <Link href={caseUrl(c.slug)} className="hover:text-accent">
+                {c.title}
+              </Link>
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{c.problem}</p>
 
@@ -54,65 +58,52 @@ function Case({ c }: { c: CaseStudy }) {
               onMouseEnter={pulse}
               onTouchStart={pulse}
             >
-              <div>
-                <dt className="sr-only">{c.result.label}</dt>
-                <dd className="text-[2.6rem] font-semibold leading-none tracking-[-0.02em] text-accent tnum">
-                  {c.result.value}
-                </dd>
-                <dd className="mt-1.5 text-[13px] text-muted">{c.result.label}</dd>
-              </div>
-              {c.support.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-[1.4rem] font-semibold leading-none text-ink tnum">{s.value}</dd>
-                  <dd className="mt-1.5 text-[13px] text-muted">{s.label}</dd>
-                </div>
-              ))}
+              <CaseStats c={c} />
             </dl>
           </div>
 
           <div className="min-w-0 self-center rounded-xl border border-rule bg-bg p-5 sm:p-6">
-            {c.metrics ? <BeforeAfter metrics={c.metrics} onChange={pulse} /> : c.share && <ShareBar {...c.share} />}
+            <CaseMetrics slug={c.slug} onChange={pulse} />
           </div>
         </div>
 
-        <button
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls={`how-${c.id}`}
-          className="flex w-full items-center justify-between border-t border-rule px-5 py-4 text-left text-[14px] font-medium text-ink transition-colors hover:bg-bg sm:px-8"
+        <div className="flex border-t border-rule text-[14px] font-medium text-ink">
+          <button
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls={`how-${c.id}`}
+            className="flex flex-1 items-center justify-between px-5 py-4 text-left transition-colors hover:bg-bg sm:px-8"
+          >
+            How I did it
+            <ChevronDown size={17} className={`text-muted transition-transform ${open ? "rotate-180" : ""}`} />
+          </button>
+          <Link
+            href={caseUrl(c.slug)}
+            aria-label={`Full page: ${c.title}`}
+            className="flex items-center gap-2 border-l border-rule px-5 py-4 transition-colors hover:bg-bg sm:px-8"
+          >
+            Full page <ArrowRight size={15} className="text-muted" />
+          </Link>
+        </div>
+        {/* Always in the HTML, collapsed with CSS, so search engines can read it. */}
+        <div
+          id={`how-${c.id}`}
+          inert={!open}
+          className={`grid transition-[grid-template-rows,opacity] duration-[250ms] ${
+            open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
         >
-          How I did it
-          <ChevronDown size={17} className={`text-muted transition-transform ${open ? "rotate-180" : ""}`} />
-        </button>
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              id={`how-${c.id}`}
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="overflow-hidden"
-            >
-              <div className="grid gap-6 px-5 pb-7 sm:grid-cols-3 sm:px-8">
-                <Detail label="Research">{c.research}</Detail>
-                <Detail label="Diagnosis">{c.diagnosis}</Detail>
-                <div>
-                  <p className="text-[13px] font-semibold text-ink">Shipped</p>
-                  <ul className="mt-2 space-y-1.5">
-                    {c.shipped.map((s) => (
-                      <li key={s} className="flex gap-2.5 text-[14px] leading-snug text-ink-2">
-                        <span className="mt-[9px] h-px w-2.5 shrink-0 bg-accent" />
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          <div className="min-h-0 overflow-hidden">
+            <div className="grid gap-6 px-5 pb-7 pt-1 sm:grid-cols-3 sm:px-8">
+              <Detail label="Research">{c.research}</Detail>
+              <Detail label="Diagnosis">{c.diagnosis}</Detail>
+              <div>
+                <p className="text-[13px] font-semibold text-ink">Shipped</p>
+                <ShippedList items={c.shipped} className="text-[14px]" />
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </div>
+        </div>
       </article>
     </Reveal>
   );

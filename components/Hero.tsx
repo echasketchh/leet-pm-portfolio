@@ -16,11 +16,13 @@ export function Hero() {
       <div className="mx-auto max-w-5xl px-4 pb-14 pt-14 sm:px-6 sm:pb-20 sm:pt-24">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-16">
           <div className="min-w-0">
-            <p className="rise flex items-center gap-3 text-[14px] text-muted">
+            <p className="rise flex items-center gap-3 text-[16px] text-ink-2 sm:text-[18px]">
               <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-accent-soft lg:hidden">
                 <Image src="/martin-headshot.jpg" alt="" fill sizes="36px" className="object-cover mix-blend-multiply" />
               </span>
-              {PROFILE.name} · Product leader, health tech
+              <span>
+                <strong className="font-semibold text-ink">{PROFILE.name}</strong> · Health tech product leader
+              </span>
             </p>
 
             <h1

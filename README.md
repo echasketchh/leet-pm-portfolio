@@ -14,6 +14,12 @@ A minimal, story-led portfolio: pre-med to product, and back to medicine.
 
 "View source" (top bar or ⌘K) shows the page as a FHIR R4 Bundle.
 
+Each case study also has its own page at `/work/<slug>`, with its own title, description, and share image.
+
+## Search
+
+`app/robots.ts` and `app/sitemap.ts` generate `/robots.txt` and `/sitemap.xml`. Canonical URLs use Vercel's production domain, so they follow a custom domain after a redeploy (`lib/site.ts`).
+
 ## Content rules
 
 All copy lives in `lib/content.ts`. It comes only from Martin's resumes (2024–2026) and his interview-prep notes. **Do not add invented metrics.** Client-confidential details (budgets, internal docs) are intentionally left out.
@@ -25,4 +31,4 @@ npm install
 npm run dev
 ```
 
-Stack: Next.js 16, React 19, Tailwind CSS 4, Framer Motion. Deploys to Vercel as a static page.
+Stack: Next.js 16, React 19, Tailwind CSS 4, Framer Motion. Deploys to Vercel as static pages.

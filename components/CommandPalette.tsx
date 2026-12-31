@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Calendar, Code2, Copy, FileText, Linkedin, Mail, Search } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { NAV } from "./TopBar";
 import { CASES, PROFILE } from "@/lib/content";
+import { caseUrl } from "@/lib/site";
 import { copyText } from "@/lib/copy";
 
 type Item = { id: string; group: string; label: string; hint?: string; keywords?: string; icon: React.ReactNode; run: () => void };
 
 export function CommandPalette() {
-  const { paletteOpen, setPaletteOpen, goToCase, setSourceOpen } = useSite();
+  const { paletteOpen, setPaletteOpen, goToSection, setSourceOpen } = useSite();
+  const router = useRouter();
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -21,7 +24,7 @@ export function CommandPalette() {
     const close = () => setPaletteOpen(false);
     const go = (id: string) => {
       close();
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 30);
+      setTimeout(() => goToSection(id), 30);
     };
     return [
       ...CASES.map((c) => ({
@@ -33,7 +36,7 @@ export function CommandPalette() {
         icon: <FileText size={15} />,
         run: () => {
           close();
-          goToCase(c.id);
+          router.push(caseUrl(c.slug));
         },
       })),
       ...NAV.map((n) => ({
@@ -96,7 +99,7 @@ export function CommandPalette() {
         },
       },
     ];
-  }, [goToCase, setSourceOpen, setPaletteOpen]);
+  }, [goToSection, router, setSourceOpen, setPaletteOpen]);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();

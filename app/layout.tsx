@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -15,11 +16,7 @@ const description =
   "Product leader in health tech with 8+ years of experience. Retained a $5.5M ARR account, launched a 0→1 telehealth platform for 220K+ patients, and doubled provider adoption with SMART on FHIR single sign-on.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: "Martin Echavarria, Health Tech Product Leader",
   description,
   openGraph: {

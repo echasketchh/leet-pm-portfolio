@@ -75,6 +75,8 @@ export type Metric = {
 
 export type CaseStudy = {
   id: string;
+  slug: string; // page URL: /work/<slug>. Changing one breaks shared links.
+  seo: { title: string; description: string }; // search result and share card
   title: string;
   problem: string;
   org: string;
@@ -93,6 +95,12 @@ const pct = (v: number) => `${Math.round(v)}%`;
 export const CASES: CaseStudy[] = [
   {
     id: "retention",
+    slug: "retaining-oncology-customer",
+    seo: {
+      title: "Retaining a $5.5M ARR Oncology Customer",
+      description:
+        "How fixing nurses' secure messaging workflows kept an oncology platform's largest customer, worth 40–50% of annual revenue, from leaving for a competitor.",
+    },
     title: "Kept the largest customer from leaving",
     problem: "An oncology platform's largest customer was evaluating a competitor.",
     org: "Navigating Care · via FortyAU",
@@ -115,6 +123,12 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: "telehealth",
+    slug: "text-first-primary-care-platform",
+    seo: {
+      title: "Launching a 0→1 Text-First Primary Care Platform",
+      description:
+        "How a team of about 10 replaced disconnected tools with one secure telehealth platform in 12 months, serving 220K+ patients with ~30% faster responses.",
+    },
     title: "Launched a 0→1 text-first primary care platform",
     problem: "A care team was delivering primary care over text across disconnected third-party tools.",
     org: "One to One Health · via FortyAU",
@@ -145,6 +159,12 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: "adoption",
+    slug: "smart-on-fhir-sso-provider-adoption",
+    seo: {
+      title: "Doubling Provider Adoption with SMART on FHIR SSO",
+      description:
+        "Providers weren't using an oncology clinical decision support tool. SMART on FHIR single sign-on from OncoEMR removed the login barrier and doubled adoption.",
+    },
     title: "Doubled provider adoption with single sign-on",
     problem: "Providers weren't using an oncology clinical decision support tool.",
     org: "ProMPT · Navigating Care · via FortyAU",
@@ -173,6 +193,12 @@ export const CASES: CaseStudy[] = [
   },
   {
     id: "activation",
+    slug: "clinician-app-activation",
+    seo: {
+      title: "Raising Clinician App Activation from 40% to 70%",
+      description:
+        "How clinician interviews and drop-off analysis reshaped onboarding for a burnout app, raising activation from 40% to 70% and NPS from −30 to +40.",
+    },
     title: "Raised activation from 40% to 70% before product-market fit",
     problem: "Clinicians signed up for a burnout app, then dropped off during onboarding.",
     org: "Arena Labs",
