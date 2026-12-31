@@ -38,8 +38,9 @@ export function Hero() {
               className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
               style={{ animationDelay: "0.16s" }}
             >
-              In 8+ years in product, I&apos;ve saved a $5.5M customer account, launched a primary care platform serving
-              220K+ patients, and doubled provider adoption of a cancer care tool.
+              I started college planning to follow my grandfather into medicine and left as an engineer, trained to find
+              what slows a system down. I built products in consulting and fintech, then came back to healthcare, where
+              every slowdown lands on a doctor, a nurse, or a patient waiting for an answer. Fixing that is my job now.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
