@@ -65,8 +65,14 @@ export default async function CasePage({ params }: Props) {
           ],
         }}
       />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-16 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
+      >
+        Skip to case study
+      </a>
       <TopBar />
-      <main>
+      <main id="main">
         <article className="mx-auto max-w-3xl px-4 pb-20 pt-28 sm:px-6 sm:pb-28 sm:pt-36">
           <Link href="/#work" className="inline-flex items-center gap-1.5 py-2 text-[14px] text-muted hover:text-ink">
             <ArrowLeft size={15} /> All work

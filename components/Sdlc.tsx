@@ -55,7 +55,7 @@ export function Sdlc() {
         <Reveal>
           <div className="mt-12">
             {/* stage rail */}
-            <div className="relative h-[62px]" role="tablist" aria-label="Delivery stages">
+            <div className="relative h-[62px]" role="group" aria-label="Delivery stages">
               <div aria-hidden="true" className="absolute left-[15px] right-[15px] top-[15px] h-px bg-rule-2">
                 <motion.div
                   className="h-px bg-accent"
@@ -71,8 +71,7 @@ export function Sdlc() {
                 return (
                   <button
                     key={x.stage}
-                    role="tab"
-                    aria-selected={on}
+                    aria-pressed={on}
                     aria-controls="sdlc-panel"
                     onClick={() => restart(i)}
                     className={`group absolute top-0 flex flex-col gap-2 ${first ? "items-start" : last ? "items-end" : "items-center"}`}
@@ -104,7 +103,7 @@ export function Sdlc() {
             <div
               ref={termRef}
               id="sdlc-panel"
-              role="tabpanel"
+              role="region"
               aria-label={`${s.stage}: example run`}
               className="mt-8 overflow-hidden rounded-2xl border border-night-rule bg-night text-night-text shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)]"
             >

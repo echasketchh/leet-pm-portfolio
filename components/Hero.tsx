@@ -143,6 +143,7 @@ function HeartMonitor() {
     <div
       className="rise mt-14 flex items-stretch overflow-hidden rounded-2xl border border-rule bg-surface"
       style={{ animationDelay: "0.32s" }}
+      role="group"
       aria-label="Your heart rate, estimated from how fast you scroll"
     >
       <Ekg
@@ -151,8 +152,8 @@ function HeartMonitor() {
         color="#0a6b57"
         className="h-[84px] min-w-0 flex-1 sm:h-[104px]"
       />
-      <div className="flex w-[118px] shrink-0 flex-col justify-center border-l border-rule px-4 sm:w-[150px]">
-        <span className="flex items-center gap-1.5 text-[12px] text-muted">
+      <div className="flex w-[130px] shrink-0 flex-col justify-center border-l border-rule px-3.5 py-3 sm:w-[150px] sm:px-4">
+        <span className="flex items-center gap-1.5 whitespace-nowrap text-[12px] text-muted">
           <span ref={heartRef} className="inline-flex text-accent">
             <Heart size={11} fill="currentColor" />
           </span>

@@ -10,7 +10,7 @@ export function Path() {
     <section id="path" className="bg-accent-ink text-white">
       <div className="mx-auto grid max-w-5xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-16">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-[14px] text-white/60">The path</p>
+          <p className="text-[14px] text-white/70">The path</p>
           <h2 className="mt-3 font-serif text-[2.4rem] leading-[1.05] tracking-[-0.015em] sm:text-[3.2rem]">
             Pre-med to product, and back to medicine.
           </h2>
@@ -52,12 +52,12 @@ function Step({ step, last }: { step: PathStep; last: boolean }) {
       <Reveal>
         <p className="text-[13px] text-[#8fe0c6] tnum">{step.years ?? "The start"}</p>
         <h3 className="mt-1 text-[1.5rem] font-semibold leading-tight tracking-[-0.01em]">{step.title}</h3>
-        <p className="mt-1 text-[14px] text-white/55">{step.where}</p>
+        <p className="mt-1 text-[14px] text-white/70">{step.where}</p>
         <p className="mt-3 max-w-lg text-[16px] leading-relaxed text-white/85">{step.body}</p>
         {step.wins && (
           <ul className="mt-3 space-y-1">
             {step.wins.map((w) => (
-              <li key={w} className="flex gap-2.5 text-[14px] text-white/65">
+              <li key={w} className="flex gap-2.5 text-[14px] text-white/75">
                 <span className="mt-[9px] h-px w-2.5 shrink-0 bg-[#8fe0c6]" />
                 {w}
               </li>

@@ -38,10 +38,10 @@ export function TopBar() {
         <a
           href={home ? "#top" : "/"}
           className="min-w-0 shrink whitespace-nowrap py-2 text-[15px] font-semibold tracking-[-0.01em]"
-          aria-label={`${PROFILE.name}, ${home ? "back to top" : "home"}`}
         >
           <span className="min-[420px]:hidden">Martin E.</span>
           <span className="hidden min-[420px]:inline">{PROFILE.name}</span>
+          <span className="sr-only">, {home ? "back to top" : "home"}</span>
         </a>
 
         <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Sections">
@@ -60,14 +60,14 @@ export function TopBar() {
           <button
             onClick={() => setSourceOpen(true)}
             className="hidden h-8 items-center gap-1.5 rounded-full px-3 text-[13px] text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink sm:flex"
-            aria-label="View this page as FHIR source"
+            aria-label="View source of this page as FHIR"
           >
             <Code2 size={15} /> View source
           </button>
           <button
             onClick={() => setSourceOpen(true)}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink sm:hidden"
-            aria-label="View this page as FHIR source"
+            aria-label="View source of this page as FHIR"
           >
             <Code2 size={16} />
           </button>

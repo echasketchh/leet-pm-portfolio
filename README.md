@@ -6,7 +6,7 @@ A minimal, story-led portfolio: pre-med to product, and back to medicine.
 
 | Section | What it does |
 | --- | --- |
-| Intro | Typed headline ("I was going to be a doctor. Now I…"), live heart monitor that reacts to scroll speed and to hovering results |
+| Intro | Typed headline ("I was going to be a doctor. Now I…"), a symptoms / treatment / outcome chart, and a live heart monitor that reacts to scroll speed and to hovering results |
 | Path | Pre-med at Pitt → engineering → consulting → fintech → health tech, on a scroll-drawn timeline |
 | Selected work | Four case studies with before/after sliders and expandable detail, plus "What I didn't build" |
 | AI | Claude Code skills mapped to the delivery lifecycle |

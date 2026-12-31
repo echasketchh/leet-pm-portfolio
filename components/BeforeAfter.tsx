@@ -26,14 +26,13 @@ export function BeforeAfter({ metrics, onChange }: { metrics: Metric[]; onChange
 
   return (
     <div ref={ref}>
-      <div className="inline-flex rounded-full border border-rule bg-bg p-0.5" role="radiogroup" aria-label="Show results">
+      <div className="inline-flex rounded-full border border-rule bg-bg p-0.5" role="group" aria-label="Show results">
         {(["Before", "After"] as const).map((label) => {
           const on = (label === "After") === after;
           return (
             <button
               key={label}
-              role="radio"
-              aria-checked={on}
+              aria-pressed={on}
               onClick={() => pick(label === "After")}
               className={`rounded-full px-3.5 py-1 text-[13px] font-medium transition-colors ${
                 on ? "bg-ink text-bg" : "text-muted hover:text-ink"
