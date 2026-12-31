@@ -38,7 +38,9 @@ export function Hero() {
               className="rise mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2"
               style={{ animationDelay: "0.16s" }}
             >
-              My grandfather cared for patients one at a time. I build products that reach millions.
+              My grandfather treated patients. I fix what gets in the way of the people who do. Removing one extra login
+              doubled provider adoption. Fixing nurses&apos; messaging kept a customer worth nearly half of a company&apos;s
+              revenue.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
