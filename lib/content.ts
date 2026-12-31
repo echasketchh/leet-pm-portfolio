@@ -1,5 +1,6 @@
 // Every fact on this site comes from Martin's resumes (2024–2026), his notes,
 // or things he told us directly. Do not add invented metrics or details.
+// Case studies describe clients by type, never by name.
 
 export const PROFILE = {
   name: "Martin Echavarria",
@@ -103,7 +104,7 @@ export const CASES: CaseStudy[] = [
     },
     title: "Kept the largest customer from leaving",
     problem: "An oncology platform's largest customer was evaluating a competitor.",
-    org: "Navigating Care · via FortyAU",
+    org: "Oncology platform · via FortyAU",
     role: "Senior PM",
     result: { value: "$5.5M", label: "ARR retained" },
     support: [
@@ -131,7 +132,7 @@ export const CASES: CaseStudy[] = [
     },
     title: "Launched a 0→1 text-first primary care platform",
     problem: "A care team was delivering primary care over text across disconnected third-party tools.",
-    org: "One to One Health · via FortyAU",
+    org: "Primary care provider · via FortyAU",
     role: "Senior PM, team of ~10",
     result: { value: "220K+", label: "patients served" },
     support: [
@@ -163,15 +164,15 @@ export const CASES: CaseStudy[] = [
     seo: {
       title: "Doubling Provider Adoption with SMART on FHIR SSO",
       description:
-        "Providers weren't using an oncology clinical decision support tool. SMART on FHIR single sign-on from OncoEMR removed the login barrier and doubled adoption.",
+        "Providers weren't using an oncology clinical decision support tool. SMART on FHIR single sign-on from the EHR removed the login barrier and doubled adoption.",
     },
     title: "Doubled provider adoption with single sign-on",
     problem: "Providers weren't using an oncology clinical decision support tool.",
-    org: "ProMPT · Navigating Care · via FortyAU",
+    org: "Oncology decision support · via FortyAU",
     role: "Senior PM",
     result: { value: "2×", label: "provider adoption" },
     support: [
-      { value: "SMART on FHIR", label: "SSO into OncoEMR" },
+      { value: "SMART on FHIR", label: "SSO from the EHR" },
       { value: "2", label: "engineering teams aligned" },
     ],
     metrics: [
@@ -187,8 +188,8 @@ export const CASES: CaseStudy[] = [
     research: "Provider feedback pointed to one barrier: leaving the EHR to log in to another tool.",
     diagnosis: "An access problem, not a value problem.",
     shipped: [
-      "SMART on FHIR single sign-on from OncoEMR",
-      "Delivery across Navigating Care and Flatiron engineering",
+      "SMART on FHIR single sign-on from the EHR",
+      "Delivery across two engineering teams",
     ],
   },
   {
@@ -201,7 +202,7 @@ export const CASES: CaseStudy[] = [
     },
     title: "Raised activation from 40% to 70% before product-market fit",
     problem: "Clinicians signed up for a burnout app, then dropped off during onboarding.",
-    org: "Arena Labs",
+    org: "Clinician burnout app",
     role: "Head of Product (Fractional)",
     result: { value: "70%", label: "activation, from 40%" },
     support: [{ value: "+40", label: "NPS, from −30" }],
@@ -235,7 +236,7 @@ export const DIDNT_BUILD = [
   },
   {
     title: "A direct-to-consumer offer",
-    where: "Arena Labs",
+    where: "Clinician burnout app",
     how: "Ran a demand and pricing survey. Willingness to pay fell below profitability.",
     result: "3–6 month build avoided",
   },

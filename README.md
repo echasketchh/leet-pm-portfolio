@@ -22,7 +22,7 @@ Each case study also has its own page at `/work/<slug>`, with its own title, des
 
 ## Content rules
 
-All copy lives in `lib/content.ts`. It comes only from Martin's resumes (2024–2026) and his interview-prep notes. **Do not add invented metrics.** Client-confidential details (budgets, internal docs) are intentionally left out.
+All copy lives in `lib/content.ts`. It comes only from Martin's resumes (2024–2026) and his interview-prep notes. **Do not add invented metrics.** Client-confidential details (budgets, internal docs) are intentionally left out, and case studies describe clients by type, not name.
 
 ## Develop
 

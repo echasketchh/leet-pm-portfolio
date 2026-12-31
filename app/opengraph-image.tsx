@@ -5,7 +5,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const clients = ["Navigating Care", "One to One Health", "Bloom Healthcare", "Arena Labs"];
+  const areas = ["Oncology", "Primary care", "Clinician burnout"];
   return new ImageResponse(
     (
       <div
@@ -29,8 +29,8 @@ export default function OpengraphImage() {
           Now I build software for them.
         </div>
         <div style={{ display: "flex", marginTop: "auto", borderTop: "2px solid #e3e1da", paddingTop: 26, gap: 36, fontSize: 26, color: "#3a423e" }}>
-          <span style={{ color: "#6b736f" }}>Recent work with</span>
-          {clients.map((c) => (
+          <span style={{ color: "#6b736f" }}>Recent work in</span>
+          {areas.map((c) => (
             <span key={c}>{c}</span>
           ))}
         </div>
