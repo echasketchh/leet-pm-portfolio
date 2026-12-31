@@ -5,7 +5,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const areas = ["Oncology", "Primary care", "Clinician burnout"];
+  const areas = ["Oncology", "Virtual primary care", "Clinician burnout"];
   return new ImageResponse(
     (
       <div

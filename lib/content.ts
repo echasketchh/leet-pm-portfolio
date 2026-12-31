@@ -1,6 +1,6 @@
 // Every fact on this site comes from Martin's resumes (2024–2026), his notes,
 // or things he told us directly. Do not add invented metrics or details.
-// Case studies describe clients by type, never by name.
+// Never name a company that was a client through FortyAU; say what kind of company or product it is.
 
 export const PROFILE = {
   name: "Martin Echavarria",
@@ -98,13 +98,13 @@ export const CASES: CaseStudy[] = [
     id: "retention",
     slug: "retaining-oncology-customer",
     seo: {
-      title: "Retaining a $5.5M ARR Oncology Customer",
+      title: "Retaining a $5.5M Customer for an Oncology Platform",
       description:
-        "How fixing nurses' secure messaging workflows kept an oncology platform's largest customer, worth 40–50% of annual revenue, from leaving for a competitor.",
+        "An oncology care management platform's largest customer was weighing a competitor. Fixing secure messaging for its nurses kept $5.5M in annual revenue.",
     },
-    title: "Kept the largest customer from leaving",
-    problem: "An oncology platform's largest customer was evaluating a competitor.",
-    org: "Oncology platform · via FortyAU",
+    title: "Kept an oncology platform's largest customer from leaving",
+    problem: "Cancer care teams use this platform to message, triage, and monitor patients between visits. Its largest customer was evaluating a competitor.",
+    org: "Oncology care management platform · FortyAU client",
     role: "Senior PM",
     result: { value: "$5.5M", label: "ARR retained" },
     support: [
@@ -114,7 +114,7 @@ export const CASES: CaseStudy[] = [
     share: { from: 40, to: 50 },
     research:
       "Worked alongside frontline nurses and nurse managers. Secure messaging drove the most revenue and caused the most frustration.",
-    diagnosis: "The churn risk lived in the nurses' inbox, so the fixes went there.",
+    diagnosis: "Nurses' frustration with secure messaging was putting the account at risk, so the fixes went there.",
     shipped: [
       "Batch attachments for bulk patient messaging",
       "Provider reassignment",
@@ -128,11 +128,11 @@ export const CASES: CaseStudy[] = [
     seo: {
       title: "Launching a 0→1 Text-First Primary Care Platform",
       description:
-        "How a team of about 10 replaced disconnected tools with one secure telehealth platform in 12 months, serving 220K+ patients with ~30% faster responses.",
+        "How a team of about 10 replaced disconnected tools with one secure virtual care platform in 12 months, serving 220K+ patients with ~30% faster responses.",
     },
     title: "Launched a 0→1 text-first primary care platform",
-    problem: "A care team was delivering primary care over text across disconnected third-party tools.",
-    org: "Primary care provider · via FortyAU",
+    problem: "A virtual care team was treating primary care patients over text, using third-party tools that didn't connect.",
+    org: "Employer-sponsored primary care company · FortyAU client",
     role: "Senior PM, team of ~10",
     result: { value: "220K+", label: "patients served" },
     support: [
@@ -164,15 +164,15 @@ export const CASES: CaseStudy[] = [
     seo: {
       title: "Doubling Provider Adoption with SMART on FHIR SSO",
       description:
-        "Providers weren't using an oncology clinical decision support tool. SMART on FHIR single sign-on from the EHR removed the login barrier and doubled adoption.",
+        "Oncology providers had to leave the EHR and log in again to use a clinical decision support tool. A SMART on FHIR launch from the EHR doubled adoption.",
     },
-    title: "Doubled provider adoption with single sign-on",
-    problem: "Providers weren't using an oncology clinical decision support tool.",
-    org: "Oncology decision support · via FortyAU",
+    title: "Doubled provider adoption by removing a second login",
+    problem: "Oncology providers weren't using a clinical decision support tool built to show genomic test results and targeted therapy options at the point of care.",
+    org: "Precision oncology decision support tool · FortyAU client",
     role: "Senior PM",
     result: { value: "2×", label: "provider adoption" },
     support: [
-      { value: "SMART on FHIR", label: "SSO from the EHR" },
+      { value: "SMART on FHIR", label: "launch from the EHR" },
       { value: "2", label: "engineering teams aligned" },
     ],
     metrics: [
@@ -188,8 +188,8 @@ export const CASES: CaseStudy[] = [
     research: "Provider feedback pointed to one barrier: leaving the EHR to log in to another tool.",
     diagnosis: "An access problem, not a value problem.",
     shipped: [
-      "SMART on FHIR single sign-on from the EHR",
-      "Delivery across two engineering teams",
+      "SMART on FHIR launch from the EHR, with single sign-on",
+      "Joint delivery with the EHR vendor's engineering team",
     ],
   },
   {
@@ -198,11 +198,11 @@ export const CASES: CaseStudy[] = [
     seo: {
       title: "Raising Clinician App Activation from 40% to 70%",
       description:
-        "How clinician interviews and drop-off analysis reshaped onboarding for a burnout app, raising activation from 40% to 70% and NPS from −30 to +40.",
+        "How clinician interviews and drop-off analysis reshaped onboarding for a clinician coaching app, raising activation from 40% to 70% and NPS from −30 to +40.",
     },
     title: "Raised activation from 40% to 70% before product-market fit",
-    problem: "Clinicians signed up for a burnout app, then dropped off during onboarding.",
-    org: "Clinician burnout app",
+    problem: "Clinicians signed up for a coaching app that helps them manage stress and burnout, then dropped off during onboarding.",
+    org: "Arena Labs",
     role: "Head of Product (Fractional)",
     result: { value: "70%", label: "activation, from 40%" },
     support: [{ value: "+40", label: "NPS, from −30" }],
@@ -236,7 +236,7 @@ export const DIDNT_BUILD = [
   },
   {
     title: "A direct-to-consumer offer",
-    where: "Clinician burnout app",
+    where: "Arena Labs",
     how: "Ran a demand and pricing survey. Willingness to pay fell below profitability.",
     result: "3–6 month build avoided",
   },
