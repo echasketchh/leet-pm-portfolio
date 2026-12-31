@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { CaseStats, ShippedList } from "@/components/CaseParts";
+import { CaseRole, CaseStats, ShippedList } from "@/components/CaseParts";
 import { CaseMetrics } from "@/components/CaseMetrics";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Contact } from "@/components/Contact";
@@ -72,7 +72,7 @@ export default async function CasePage({ params }: Props) {
             <ArrowLeft size={15} /> All work
           </Link>
           <p className="mt-6 text-[14px] text-muted">
-            {c.org} · {c.role}
+            <CaseRole c={c} />
           </p>
           <h1 className="mt-3 font-serif text-[2.4rem] leading-[1.05] tracking-[-0.015em] sm:text-[3.4rem]">{c.title}</h1>
 

@@ -31,7 +31,7 @@ export function CommandPalette() {
         id: `case-${c.id}`,
         group: "Case studies",
         label: c.title,
-        hint: c.org.split(" · ")[0],
+        hint: c.org,
         keywords: [c.org, c.problem, c.result.label, ...c.support.map((x) => `${x.value} ${x.label}`), ...c.shipped].join(" "),
         icon: <FileText size={15} />,
         run: () => {

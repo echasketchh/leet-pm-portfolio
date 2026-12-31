@@ -2,6 +2,15 @@ import type { CaseStudy } from "@/lib/content";
 
 // Shared by the home page cards and the case study pages.
 
+export function CaseRole({ c }: { c: CaseStudy }) {
+  return (
+    <>
+      {c.role}, {c.org}
+      {c.team && ` · ${c.team}`}
+    </>
+  );
+}
+
 export function CaseStats({ c }: { c: CaseStudy }) {
   return (
     <>

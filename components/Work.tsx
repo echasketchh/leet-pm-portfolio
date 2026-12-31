@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Reveal } from "./Reveal";
 import { CaseMetrics } from "./CaseMetrics";
-import { CaseStats, ShippedList } from "./CaseParts";
+import { CaseRole, CaseStats, ShippedList } from "./CaseParts";
 import { CASES, DIDNT_BUILD, type CaseStudy } from "@/lib/content";
 import { caseUrl } from "@/lib/site";
 
@@ -44,7 +44,7 @@ function Case({ c }: { c: CaseStudy }) {
         <div className="grid gap-8 p-5 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-10">
           <div className="min-w-0">
             <p className="text-[13px] text-muted">
-              {c.org} · {c.role}
+              <CaseRole c={c} />
             </p>
             <h3 className="mt-2 font-serif text-[1.85rem] leading-[1.1] tracking-[-0.01em] sm:text-[2.2rem]">
               <Link href={caseUrl(c.slug)} className="hover:text-accent">

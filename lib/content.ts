@@ -80,8 +80,9 @@ export type CaseStudy = {
   seo: { title: string; description: string }; // search result and share card
   title: string;
   problem: string;
-  org: string;
+  org: string; // where Martin worked, not the client
   role: string;
+  team?: string;
   result: { value: string; label: string };
   support: { value: string; label: string }[];
   metrics?: Metric[]; // before/after toggle
@@ -104,7 +105,7 @@ export const CASES: CaseStudy[] = [
     },
     title: "Kept an oncology platform's largest customer from leaving",
     problem: "Cancer care teams use this platform to message, triage, and monitor patients between visits. Its largest customer was evaluating a competitor.",
-    org: "Oncology care management platform · FortyAU client",
+    org: "FortyAU",
     role: "Senior PM",
     result: { value: "$5.5M", label: "ARR retained" },
     support: [
@@ -131,9 +132,10 @@ export const CASES: CaseStudy[] = [
         "How a team of about 10 replaced disconnected tools with one secure virtual care platform in 12 months, serving 220K+ patients with ~30% faster responses.",
     },
     title: "Launched a 0→1 text-first primary care platform",
-    problem: "A virtual care team was treating primary care patients over text, using third-party tools that didn't connect.",
-    org: "Employer-sponsored primary care company · FortyAU client",
-    role: "Senior PM, team of ~10",
+    problem: "An employer-sponsored primary care company was treating patients over text, using third-party tools that didn't connect.",
+    org: "FortyAU",
+    role: "Senior PM",
+    team: "team of ~10",
     result: { value: "220K+", label: "patients served" },
     support: [
       { value: "12 mo", label: "zero to launch" },
@@ -168,7 +170,7 @@ export const CASES: CaseStudy[] = [
     },
     title: "Doubled provider adoption by removing a second login",
     problem: "Oncology providers weren't using a clinical decision support tool built to show genomic test results and targeted therapy options at the point of care.",
-    org: "Precision oncology decision support tool · FortyAU client",
+    org: "FortyAU",
     role: "Senior PM",
     result: { value: "2×", label: "provider adoption" },
     support: [
